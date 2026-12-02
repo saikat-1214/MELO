@@ -8,7 +8,7 @@ export const RootLayout: React.FC = () => {
   const isLandingPage = location.pathname === '/';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F2] text-[#26232B]">
+    <div className="min-h-screen flex flex-col pb-16 lg:pb-0 bg-page text-ink-2">
       <Navbar />
       <main className={`flex-1 w-full ${isLandingPage ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'}`}>
         <Outlet />

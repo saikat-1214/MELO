@@ -114,11 +114,11 @@ export const HomePage: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#F7F7F2] text-[#26232B] overflow-hidden">
+    <div className="w-full bg-surface-2 text-ink overflow-hidden">
       {/* ======================================================== */}
       {/* 1. CINEMATIC VIDEO HERO SECTION */}
       {/* ======================================================== */}
-      <section className="relative min-h-[85vh] lg:min-h-[92vh] w-full flex items-center justify-center overflow-hidden bg-[#180A22]">
+      <section className="relative min-h-[85vh] lg:min-h-[92vh] w-full flex items-center justify-center overflow-hidden bg-[#0A0A0A]">
         {/* Background Video */}
         <div className="absolute inset-0 z-0">
           <video
@@ -131,22 +131,22 @@ export const HomePage: React.FC = () => {
             <source src="/assets/hero/melo-hero.mp4" type="video/mp4" />
           </video>
           {/* Subtle brand color gradient overlay for high editorial readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1b0827]/95 via-[#321044]/65 to-[#1b0827]/80" />
-          <div className="absolute inset-0 bg-radial-at-c from-transparent via-[#180A22]/30 to-[#180A22]/90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/95 via-[#121212]/65 to-[#000000]/80" />
+          <div className="absolute inset-0 bg-radial-at-c from-transparent via-[#0A0A0A]/30 to-[#0A0A0A]/90" />
         </div>
 
         {/* Hero Content */}
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-20 text-center text-white">
           {/* Brand pill badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#FFF1E3] border border-white/20 shadow-lg shadow-black/20 mb-8 animate-fade-in">
-            <Sparkles className="h-3.5 w-3.5 text-[#FF9B32]" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#FFEEF0] border border-white/20 shadow-lg shadow-black/20 mb-8 animate-fade-in">
+            <Sparkles className="h-3.5 w-3.5 text-[#FF3040]" />
             <span>MEET PEOPLE • SHARE EXPERIENCES</span>
           </div>
 
           {/* Main Headline */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
             Find your people. <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9B32] via-[#FFAF59] to-[#FFF1E3]">
+            <span className="text-gradient-brand">
               Share your world.
             </span>
           </h1>
@@ -161,9 +161,9 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
             <Link
               to="/explore"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#FF9B32] hover:bg-[#F28B20] text-slate-950 px-8 py-4 text-base font-bold shadow-xl shadow-[#FF9B32]/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#000000] px-8 py-4 text-base font-bold shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
-              <Compass className="h-5 w-5 text-slate-950" />
+              <Compass className="h-5 w-5 text-[#000000]" />
               Explore Activities
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -188,22 +188,22 @@ export const HomePage: React.FC = () => {
           {/* Subtext and Trust badges */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-300 font-medium">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#FF9B32]" />
+              <CheckCircle2 className="h-4 w-4 text-[#FF3040]" />
               <span>Strictly Platonic &amp; Non-Dating</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#FF9B32]" />
+              <CheckCircle2 className="h-4 w-4 text-[#FF3040]" />
               <span>100% Public Venues</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#FF9B32]" />
+              <CheckCircle2 className="h-4 w-4 text-[#FF3040]" />
               <span>Verified Community</span>
             </div>
           </div>
         </div>
 
         {/* Bottom smooth fade to content background */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#F7F7F2] to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-page to-transparent pointer-events-none" />
       </section>
 
       {/* ======================================================== */}
@@ -211,85 +211,85 @@ export const HomePage: React.FC = () => {
       {/* ======================================================== */}
       <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold tracking-widest uppercase text-[#7137A8] bg-[#F1EAF8] px-3.5 py-1.5 rounded-full border border-[#7137A8]/20">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#0095F6] bg-surface-3 px-3.5 py-1.5 rounded-full border border-[#0095F6]/20">
             HOW IT WORKS
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#26232B] tracking-tight mt-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight mt-4">
             Good things happen when we connect.
           </h2>
-          <p className="text-base sm:text-lg text-[#55545C] mt-4 leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-3 mt-4 leading-relaxed">
             Finding people who share your interests should feel effortless and natural. MELO replaces awkward small talk with shared, real-world experiences.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Card 01 */}
-          <div className="group rounded-3xl bg-white border border-[#E8E7E2] p-8 shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div className="group rounded-3xl bg-surface border border-line p-8 shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-extrabold text-[#7137A8] bg-[#F1EAF8] px-3 py-1 rounded-xl">
+                <span className="text-xs font-extrabold text-[#0095F6] bg-surface-3 px-3 py-1 rounded-xl">
                   STEP 01
                 </span>
-                <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-[#F1EAF8] to-[#FFF1E3] flex items-center justify-center text-[#7137A8]">
+                <div className="h-12 w-12 rounded-2xl bg-surface-2 flex items-center justify-center text-[#0095F6]">
                   <Compass className="h-6 w-6" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-[#26232B] mb-3">
+              <h3 className="text-xl font-bold text-ink mb-3">
                 Discover Your Interests
               </h3>
-              <p className="text-sm text-[#55545C] leading-relaxed">
+              <p className="text-sm text-ink-3 leading-relaxed">
                 Explore activities, hobbies and outings matching what you genuinely enjoy — sports, street photography, coffee tasting, books, or gaming.
               </p>
             </div>
-            <div className="mt-6 pt-6 border-t border-[#E8E7E2] flex items-center gap-2 text-xs font-semibold text-[#7137A8] group-hover:translate-x-1 transition-transform">
+            <div className="mt-6 pt-6 border-t border-line flex items-center gap-2 text-xs font-semibold text-[#0095F6] group-hover:translate-x-1 transition-transform">
               <span>Browse open meetups</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </div>
 
           {/* Card 02 */}
-          <div className="group rounded-3xl bg-white border border-[#E8E7E2] p-8 shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div className="group rounded-3xl bg-surface border border-line p-8 shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-extrabold text-[#FF9B32] bg-[#FFF1E3] px-3 py-1 rounded-xl">
+                <span className="text-xs font-extrabold text-[#FF3040] bg-[#FF3040]/10 px-3 py-1 rounded-xl">
                   STEP 02
                 </span>
-                <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-[#FFF1E3] to-[#F1EAF8] flex items-center justify-center text-[#FF9B32]">
+                <div className="h-12 w-12 rounded-2xl bg-surface-2 flex items-center justify-center text-[#FF3040]">
                   <Users className="h-6 w-6" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-[#26232B] mb-3">
+              <h3 className="text-xl font-bold text-ink mb-3">
                 Meet Like-Minded People
               </h3>
-              <p className="text-sm text-[#55545C] leading-relaxed">
+              <p className="text-sm text-ink-3 leading-relaxed">
                 Connect with friendly people in your city who love doing the same things and are open to discovering new experiences together.
               </p>
             </div>
-            <div className="mt-6 pt-6 border-t border-[#E8E7E2] flex items-center gap-2 text-xs font-semibold text-[#FF9B32] group-hover:translate-x-1 transition-transform">
+            <div className="mt-6 pt-6 border-t border-line flex items-center gap-2 text-xs font-semibold text-[#FF3040] group-hover:translate-x-1 transition-transform">
               <span>Smart interest matching</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </div>
 
           {/* Card 03 */}
-          <div className="group rounded-3xl bg-white border border-[#E8E7E2] p-8 shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div className="group rounded-3xl bg-surface border border-line p-8 shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-extrabold text-[#6D8B75] bg-[#EAF0E9] px-3 py-1 rounded-xl">
+                <span className="text-xs font-extrabold text-[#6D8B75] bg-[#6D8B75]/15 px-3 py-1 rounded-xl">
                   STEP 03
                 </span>
-                <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-[#EAF0E9] to-[#F1EAF8] flex items-center justify-center text-[#6D8B75]">
+                <div className="h-12 w-12 rounded-2xl bg-surface-2 flex items-center justify-center text-[#6D8B75]">
                   <HeartHandshake className="h-6 w-6" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-[#26232B] mb-3">
+              <h3 className="text-xl font-bold text-ink mb-3">
                 Experience More Together
               </h3>
-              <p className="text-sm text-[#55545C] leading-relaxed">
+              <p className="text-sm text-ink-3 leading-relaxed">
                 Gather at designated public venues, participate in the activity, share laughs, and turn fleeting moments into lifelong friendships.
               </p>
             </div>
-            <div className="mt-6 pt-6 border-t border-[#E8E7E2] flex items-center gap-2 text-xs font-semibold text-[#6D8B75] group-hover:translate-x-1 transition-transform">
+            <div className="mt-6 pt-6 border-t border-line flex items-center gap-2 text-xs font-semibold text-[#6D8B75] group-hover:translate-x-1 transition-transform">
               <span>Safe public meetups</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>
@@ -300,24 +300,24 @@ export const HomePage: React.FC = () => {
       {/* ======================================================== */}
       {/* 3. ACTIVITY DISCOVERY SHOWCASE */}
       {/* ======================================================== */}
-      <section className="py-20 bg-white border-y border-[#E8E7E2]">
+      <section className="py-20 bg-surface border-y border-line">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="text-xs font-bold tracking-widest uppercase text-[#7137A8] bg-[#F1EAF8] px-3.5 py-1.5 rounded-full border border-[#7137A8]/20">
+              <span className="text-xs font-bold tracking-widest uppercase text-[#0095F6] bg-surface-3 px-3.5 py-1.5 rounded-full border border-[#0095F6]/20">
                 DISCOVER CATEGORIES
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#26232B] tracking-tight mt-4">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mt-4">
                 Something for every kind of passion.
               </h2>
-              <p className="text-base text-[#55545C] mt-2">
+              <p className="text-base text-ink-3 mt-2">
                 From high-energy games to relaxed coffee chats, discover experiences worth sharing.
               </p>
             </div>
 
             <Link
               to="/explore"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#7137A8] hover:text-[#321044] transition"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#0095F6] hover:text-ink transition"
             >
               <span>View all activities</span>
               <ArrowRight className="h-4 w-4" />
@@ -338,11 +338,11 @@ export const HomePage: React.FC = () => {
                     alt={cat.name}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#26232B]/90 via-[#26232B]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#262626]/90 via-[#262626]/40 to-transparent" />
 
                   <div className="absolute top-5 left-5">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-[#26232B]">
-                      <Icon className="h-3.5 w-3.5 text-[#7137A8]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-ink">
+                      <Icon className="h-3.5 w-3.5 text-[#0095F6]" />
                       {cat.tag}
                     </span>
                   </div>
@@ -354,7 +354,7 @@ export const HomePage: React.FC = () => {
                     <p className="text-xs text-slate-200 line-clamp-2 leading-relaxed">
                       {cat.description}
                     </p>
-                    <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF9B32] group-hover:translate-x-1 transition-transform">
+                    <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF3040] group-hover:translate-x-1 transition-transform">
                       <span>Explore {cat.name}</span>
                       <ArrowRight className="h-3 w-3" />
                     </div>
@@ -371,13 +371,13 @@ export const HomePage: React.FC = () => {
       {/* ======================================================== */}
       <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold tracking-widest uppercase text-[#FF9B32] bg-[#FFF1E3] px-3.5 py-1.5 rounded-full border border-[#FF9B32]/20">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#FF3040] bg-[#FF3040]/10 px-3.5 py-1.5 rounded-full border border-[#FF3040]/20">
             REAL COMMUNITY OUTINGS
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#26232B] tracking-tight mt-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight mt-4">
             Turn a shared interest into a real experience.
           </h2>
-          <p className="text-base sm:text-lg text-[#55545C] mt-4 leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-3 mt-4 leading-relaxed">
             Every day, MELO members create and join friendly public meetups. Take a look at upcoming events you can be a part of.
           </p>
         </div>
@@ -386,7 +386,7 @@ export const HomePage: React.FC = () => {
           {featuredActivities.map((act) => (
             <article
               key={act.id}
-              className="rounded-3xl bg-white border border-[#E8E7E2] overflow-hidden shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              className="rounded-3xl bg-surface border border-line overflow-hidden shadow-soft hover:shadow-melo hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="relative h-48 w-full overflow-hidden">
@@ -395,46 +395,46 @@ export const HomePage: React.FC = () => {
                     alt={act.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-xs font-bold text-[#7137A8] shadow-sm">
+                  <span className="absolute top-3.5 left-3.5 rounded-full bg-surface/95 backdrop-blur-md px-3 py-1 text-xs font-bold text-[#0095F6] shadow-sm">
                     {act.category}
                   </span>
-                  <span className="absolute top-3.5 right-3.5 rounded-full bg-[#321044]/80 backdrop-blur-md px-3 py-1 text-xs font-semibold text-white">
+                  <span className="absolute top-3.5 right-3.5 rounded-full bg-[#121212]/80 backdrop-blur-md px-3 py-1 text-xs font-semibold text-white">
                     {act.spots}
                   </span>
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-lg font-bold text-[#26232B] line-clamp-1 mb-2">
+                  <h3 className="text-lg font-bold text-ink line-clamp-1 mb-2">
                     {act.title}
                   </h3>
 
-                  <div className="space-y-2 text-xs text-[#55545C] mb-6">
+                  <div className="space-y-2 text-xs text-ink-3 mb-6">
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5 text-[#FF9B32] shrink-0" />
+                      <MapPin className="h-3.5 w-3.5 text-[#FF3040] shrink-0" />
                       <span className="line-clamp-1">{act.location}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-3.5 w-3.5 text-[#7137A8] shrink-0" />
+                      <Calendar className="h-3.5 w-3.5 text-[#0095F6] shrink-0" />
                       <span>{act.date}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-[#E8E7E2]">
+                  <div className="flex items-center justify-between pt-4 border-t border-line">
                     <div className="flex items-center gap-2.5">
                       <img
                         src={act.hostAvatar}
                         alt={act.hostName}
-                        className="h-8 w-8 rounded-full object-cover border border-[#E8E7E2]"
+                        className="h-8 w-8 rounded-full object-cover border border-line"
                       />
                       <div>
-                        <p className="text-[11px] text-[#85828A]">Hosted by</p>
-                        <p className="text-xs font-bold text-[#26232B]">{act.hostName}</p>
+                        <p className="text-xs text-ink-3">Hosted by</p>
+                        <p className="text-xs font-bold text-ink">{act.hostName}</p>
                       </div>
                     </div>
 
                     <Link
                       to="/explore"
-                      className="rounded-xl bg-[#F1EAF8] hover:bg-[#7137A8] hover:text-white text-[#7137A8] px-3.5 py-1.5 text-xs font-bold transition-colors"
+                      className="rounded-xl bg-surface-3 hover:bg-[#0095F6] hover:text-white text-[#0095F6] px-3.5 py-1.5 text-xs font-bold transition-colors"
                     >
                       Join
                     </Link>
@@ -448,7 +448,7 @@ export const HomePage: React.FC = () => {
         <div className="text-center mt-12">
           <Link
             to="/explore"
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#321044] hover:bg-[#481961] text-white px-8 py-3.5 text-sm font-bold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#121212] hover:bg-[#262626] text-white px-8 py-3.5 text-sm font-bold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
           >
             <span>Explore all meetups in your city</span>
             <ArrowRight className="h-4 w-4" />
@@ -459,52 +459,52 @@ export const HomePage: React.FC = () => {
       {/* ======================================================== */}
       {/* 5. COMMUNITY & AUTHENTIC CONNECTIONS */}
       {/* ======================================================== */}
-      <section className="py-20 bg-gradient-to-br from-[#F1EAF8]/50 via-white to-[#FFF1E3]/50 border-y border-[#E8E7E2]">
+      <section className="py-20 bg-surface-2 border-y border-line">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="text-xs font-bold tracking-widest uppercase text-[#7137A8] bg-white px-3.5 py-1.5 rounded-full border border-[#7137A8]/20">
+              <span className="text-xs font-bold tracking-widest uppercase text-[#0095F6] bg-surface px-3.5 py-1.5 rounded-full border border-[#0095F6]/20">
                 FRIENDSHIP-FIRST PLATFORM
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#26232B] tracking-tight mt-4 leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight mt-4 leading-tight">
                 Your interests bring people together.
               </h2>
-              <p className="text-base sm:text-lg text-[#55545C] mt-6 leading-relaxed">
+              <p className="text-base sm:text-lg text-ink-3 mt-6 leading-relaxed">
                 MELO is explicitly designed for genuine companionship, hobby discovery, and community. We believe human connection flourishes best when centered on doing something you love.
               </p>
 
               <div className="mt-8 space-y-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="h-7 w-7 rounded-full bg-[#EAF0E9] text-[#6D8B75] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-7 w-7 rounded-full bg-[#6D8B75]/15 text-[#6D8B75] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#26232B]">No Awkward Small Talk</h4>
-                    <p className="text-xs text-[#55545C] mt-0.5">
+                    <h4 className="text-sm font-bold text-ink">No Awkward Small Talk</h4>
+                    <p className="text-xs text-ink-3 mt-0.5">
                       You already know you both love photography, running, or gaming before you even meet.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="h-7 w-7 rounded-full bg-[#FFF1E3] text-[#FF9B32] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-7 w-7 rounded-full bg-[#FF3040]/10 text-[#FF3040] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#26232B]">Pressure-Free Social Environment</h4>
-                    <p className="text-xs text-[#55545C] mt-0.5">
+                    <h4 className="text-sm font-bold text-ink">Pressure-Free Social Environment</h4>
+                    <p className="text-xs text-ink-3 mt-0.5">
                       No dating swipes, romantic score algorithms, or performance anxiety. Strictly friendly.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="h-7 w-7 rounded-full bg-[#F1EAF8] text-[#7137A8] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-7 w-7 rounded-full bg-surface-3 text-[#0095F6] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#26232B]">Public Venues for Peace of Mind</h4>
-                    <p className="text-xs text-[#55545C] mt-0.5">
+                    <h4 className="text-sm font-bold text-ink">Public Venues for Peace of Mind</h4>
+                    <p className="text-xs text-ink-3 mt-0.5">
                       Every meetup takes place at public landmarks, licensed sports grounds, and bustling cafés.
                     </p>
                   </div>
@@ -532,8 +532,8 @@ export const HomePage: React.FC = () => {
                   alt="Coffee conversation"
                   className="rounded-3xl shadow-md w-full h-64 object-cover"
                 />
-                <div className="rounded-3xl bg-[#321044] text-white p-6 shadow-md flex flex-col justify-center h-56">
-                  <span className="text-3xl font-black text-[#FF9B32]">100%</span>
+                <div className="rounded-3xl bg-[#121212] text-white p-6 shadow-md flex flex-col justify-center h-56">
+                  <span className="text-3xl font-black text-[#FF3040]">100%</span>
                   <p className="text-sm font-bold mt-1">Platonic &amp; Inclusive</p>
                   <p className="text-xs text-slate-300 mt-2 leading-relaxed">
                     A safe harbor for adults to make real-world friends around common hobbies.
@@ -550,62 +550,62 @@ export const HomePage: React.FC = () => {
       {/* ======================================================== */}
       <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold tracking-widest uppercase text-[#6D8B75] bg-[#EAF0E9] px-3.5 py-1.5 rounded-full border border-[#6D8B75]/20">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#6D8B75] bg-[#6D8B75]/15 px-3.5 py-1.5 rounded-full border border-[#6D8B75]/20">
             SAFETY FIRST
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#26232B] tracking-tight mt-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight mt-4">
             Better connections start with respect.
           </h2>
-          <p className="text-base sm:text-lg text-[#55545C] mt-4 leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-3 mt-4 leading-relaxed">
             MELO is built around comfortable, respectful and welcoming social spaces. We design safety into the core of every meetup.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="rounded-3xl bg-white border border-[#E8E7E2] p-6 shadow-soft">
-            <div className="h-12 w-12 rounded-2xl bg-[#F1EAF8] text-[#7137A8] flex items-center justify-center mb-5">
+          <div className="rounded-3xl bg-surface border border-line p-6 shadow-soft">
+            <div className="h-12 w-12 rounded-2xl bg-surface-3 text-[#0095F6] flex items-center justify-center mb-5">
               <Smile className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-[#26232B] mb-2">
+            <h3 className="text-base font-bold text-ink mb-2">
               Respect Every Individual
             </h3>
-            <p className="text-xs text-[#55545C] leading-relaxed">
+            <p className="text-xs text-ink-3 leading-relaxed">
               Zero tolerance for harassment, romantic solicitation, or discrimination. Friendly and inclusive by design.
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E8E7E2] p-6 shadow-soft">
-            <div className="h-12 w-12 rounded-2xl bg-[#FFF1E3] text-[#FF9B32] flex items-center justify-center mb-5">
+          <div className="rounded-3xl bg-surface border border-line p-6 shadow-soft">
+            <div className="h-12 w-12 rounded-2xl bg-[#FF3040]/10 text-[#FF3040] flex items-center justify-center mb-5">
               <MapPin className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-[#26232B] mb-2">
+            <h3 className="text-base font-bold text-ink mb-2">
               Public Spaces Only
             </h3>
-            <p className="text-xs text-[#55545C] leading-relaxed">
+            <p className="text-xs text-ink-3 leading-relaxed">
               All meetups must be scheduled at designated cafes, sports grounds, parks, or verified public landmarks.
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E8E7E2] p-6 shadow-soft">
-            <div className="h-12 w-12 rounded-2xl bg-[#EAF0E9] text-[#6D8B75] flex items-center justify-center mb-5">
+          <div className="rounded-3xl bg-surface border border-line p-6 shadow-soft">
+            <div className="h-12 w-12 rounded-2xl bg-[#6D8B75]/15 text-[#6D8B75] flex items-center justify-center mb-5">
               <ShieldCheck className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-[#26232B] mb-2">
+            <h3 className="text-base font-bold text-ink mb-2">
               Privacy Shield
             </h3>
-            <p className="text-xs text-[#55545C] leading-relaxed">
+            <p className="text-xs text-ink-3 leading-relaxed">
               Neighborhood and district proximity only. Residential street addresses and flat numbers are never requested.
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E8E7E2] p-6 shadow-soft">
-            <div className="h-12 w-12 rounded-2xl bg-[#F1EAF8] text-[#7137A8] flex items-center justify-center mb-5">
+          <div className="rounded-3xl bg-surface border border-line p-6 shadow-soft">
+            <div className="h-12 w-12 rounded-2xl bg-surface-3 text-[#0095F6] flex items-center justify-center mb-5">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-[#26232B] mb-2">
+            <h3 className="text-base font-bold text-ink mb-2">
               Verified Accounts
             </h3>
-            <p className="text-xs text-[#55545C] leading-relaxed">
+            <p className="text-xs text-ink-3 leading-relaxed">
               Real-time email verification, disposable domain blocking, and community moderation protect authenticity.
             </p>
           </div>
@@ -614,7 +614,7 @@ export const HomePage: React.FC = () => {
         <div className="text-center mt-10">
           <Link
             to="/safety"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7137A8] hover:text-[#321044] transition"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095F6] hover:text-ink transition"
           >
             <span>Read full Community Safety Guidelines</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -626,13 +626,11 @@ export const HomePage: React.FC = () => {
       {/* 7. FINAL CALL TO ACTION */}
       {/* ======================================================== */}
       <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-6xl my-10">
-        <div className="rounded-[2.5rem] bg-gradient-to-r from-[#321044] via-[#481961] to-[#7137A8] text-white p-8 sm:p-14 lg:p-20 text-center relative overflow-hidden shadow-2xl shadow-[#321044]/30">
+        <div className="rounded-[2.5rem] bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] text-white p-8 sm:p-14 lg:p-20 text-center relative overflow-hidden shadow-2xl">
           {/* Subtle decorative circles */}
-          <div className="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-[#FF9B32]/10 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#9B51CA]/20 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#FF9B32] border border-white/10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md px-4 py-1 text-xs font-bold uppercase tracking-wider text-white border border-white/20">
               <Sparkles className="h-3.5 w-3.5" />
               START YOUR JOURNEY TODAY
             </span>
@@ -641,14 +639,14 @@ export const HomePage: React.FC = () => {
               Your next connection starts with an experience.
             </h2>
 
-            <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
               Discover something new, meet people who truly understand your hobbies, and make everyday moments richer.
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FF9B32] hover:bg-[#F28B20] text-slate-950 px-8 py-4 text-base font-bold shadow-lg shadow-black/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#000000] px-8 py-4 text-base font-bold shadow-lg shadow-black/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 Join MELO for Free
                 <ArrowRight className="h-4 w-4" />

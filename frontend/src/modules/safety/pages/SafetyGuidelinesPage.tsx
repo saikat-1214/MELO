@@ -16,7 +16,7 @@ export const SafetyGuidelinesPage: React.FC = () => {
       desc: 'All activities mandate recognizable public meeting spots (e.g. Metro Gates, Malls, Stadium Box Offices). Never agree to meet at private residential homes or secluded areas.',
       icon: MapPin,
       badge: 'Mandatory',
-      badgeColor: 'bg-[#F1EAF8] text-[#7137A8]',
+      badgeColor: 'bg-surface-3 text-[#0095F6]',
     },
     {
       title: 'Strictly Platonic Friendship',
@@ -30,7 +30,7 @@ export const SafetyGuidelinesPage: React.FC = () => {
       desc: 'Hosts review applicant profiles and request notes before granting entry into group chats. You have total authority over who attends your activities.',
       icon: Users,
       badge: 'Control',
-      badgeColor: 'bg-indigo-100 text-indigo-800',
+      badgeColor: 'bg-sky-100 text-sky-800',
     },
     {
       title: 'Independent Transportation',
@@ -51,15 +51,15 @@ export const SafetyGuidelinesPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-10 py-6 pb-16">
       {/* Header */}
-      <div className="border-b border-[#E8E7E2] pb-6">
-        <div className="inline-flex items-center gap-2 text-[#7137A8] text-xs font-bold uppercase tracking-wider mb-2">
-          <ShieldCheck className="h-5 w-5 text-[#7137A8]" />
+      <div className="border-b border-line pb-6">
+        <div className="inline-flex items-center gap-2 text-[#0095F6] text-xs font-bold uppercase tracking-wider mb-2">
+          <ShieldCheck className="h-5 w-5 text-[#0095F6]" />
           Community Trust &amp; Safety Charter
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#26232B] tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
           Safety Standards &amp; Code of Conduct
         </h1>
-        <p className="text-sm sm:text-base text-[#55545C] mt-2 leading-relaxed">
+        <p className="text-sm sm:text-base text-ink-3 mt-2 leading-relaxed">
           Your physical security and emotional comfort are paramount. MELO enforces rigorous standards so everyone can enjoy real-world companionship safely.
         </p>
       </div>
@@ -71,19 +71,19 @@ export const SafetyGuidelinesPage: React.FC = () => {
           return (
             <div
               key={idx}
-              className="rounded-2xl border border-[#E8E7E2] bg-white p-6 shadow-soft space-y-4 hover:shadow-md transition"
+              className="rounded-2xl border border-line bg-surface p-6 shadow-soft space-y-4 hover:shadow-md transition"
             >
               <div className="flex items-center justify-between">
-                <div className="h-11 w-11 rounded-xl bg-[#F1EAF8] text-[#7137A8] flex items-center justify-center border border-[#7137A8]/20">
-                  <Icon className="h-5 w-5 text-[#7137A8]" />
+                <div className="h-11 w-11 rounded-xl bg-surface-3 text-[#0095F6] flex items-center justify-center border border-[#0095F6]/20">
+                  <Icon className="h-5 w-5 text-[#0095F6]" />
                 </div>
-                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${rule.badgeColor}`}>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-black uppercase tracking-wider ${rule.badgeColor}`}>
                   {rule.badge}
                 </span>
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">{rule.title}</h2>
-                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{rule.desc}</p>
+                <h2 className="text-base font-bold text-ink">{rule.title}</h2>
+                <p className="text-xs text-ink-3 mt-1.5 leading-relaxed">{rule.desc}</p>
               </div>
             </div>
           );
@@ -91,33 +91,33 @@ export const SafetyGuidelinesPage: React.FC = () => {
       </div>
 
       {/* Moderation Workflow & Reporting Card */}
-      <div className="rounded-3xl border border-[#7137A8]/30 bg-gradient-to-br from-[#321044] via-[#240A32] to-[#170520] p-8 sm:p-10 text-white shadow-xl space-y-6">
+      <div className="rounded-3xl border border-[#0095F6]/30 bg-[#121212] p-8 sm:p-10 text-white shadow-xl space-y-6">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-[#7137A8]/40 text-[#FF9B32] flex items-center justify-center border border-[#FF9B32]/30">
+          <div className="h-10 w-10 rounded-xl bg-[#0095F6]/40 text-[#FF3040] flex items-center justify-center border border-[#FF3040]/30">
             <AlertTriangle className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-lg font-bold text-white">How Reporting &amp; Moderation Works</h2>
-            <p className="text-xs text-[#AC87DA]">Rapid investigation and bidirectional blocking</p>
+            <p className="text-xs text-ink-4">Rapid investigation and bidirectional blocking</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div className="rounded-2xl bg-white/5 p-4 border border-white/10 space-y-2">
-            <span className="font-bold text-[#FF9B32]">1. Instant Blocking</span>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <span className="font-bold text-[#FF3040]">1. Instant Blocking</span>
+            <p className="text-slate-300 text-xs leading-relaxed">
               When you block a member, they are immediately and bidirectionally hidden from all your activities, chats, and discovery feeds.
             </p>
           </div>
           <div className="rounded-2xl bg-white/5 p-4 border border-white/10 space-y-2">
-            <span className="font-bold text-[#FF9B32]">2. Classified Reports</span>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <span className="font-bold text-[#FF3040]">2. Classified Reports</span>
+            <p className="text-slate-300 text-xs leading-relaxed">
               Reports are categorized (Harassment, Dating Solicitation, No-Show, Safety Violation) and logged into an immutable audit trail.
             </p>
           </div>
           <div className="rounded-2xl bg-white/5 p-4 border border-white/10 space-y-2">
-            <span className="font-bold text-[#FF9B32]">3. Moderation Action</span>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <span className="font-bold text-[#FF3040]">3. Moderation Action</span>
+            <p className="text-slate-300 text-xs leading-relaxed">
               Violators face temporary warnings or permanent account suspension, protecting the community from repeat offenses.
             </p>
           </div>

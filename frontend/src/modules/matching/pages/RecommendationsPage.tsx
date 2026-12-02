@@ -12,7 +12,10 @@ import {
   Users,
   Compass,
   Loader2,
+  Info,
+  ChevronDown,
 } from 'lucide-react';
+import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
 interface RecommendationBreakdown {
   interest_score: number;
@@ -118,16 +121,17 @@ export const RecommendationsPage: React.FC = () => {
   return (
     <div className="space-y-8 pb-16">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#321044] via-[#481961] to-[#7137A8] p-8 sm:p-12 text-white shadow-xl border border-[#321044]">
+      <div className="relative overflow-hidden rounded-3xl bg-surface p-8 sm:p-12 text-ink shadow-sm border border-line">
+        <div className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)]" />
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold backdrop-blur-md border border-white/15 text-[#FFF1E3]">
-            <Sparkles className="h-3.5 w-3.5 text-[#FF9B32]" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#FF3040]/10 px-3.5 py-1 text-xs font-semibold border border-[#FF3040]/20 text-[#FF3040]">
+            <Sparkles className="h-3.5 w-3.5 text-[#FF3040]" />
             Explainable Activity &amp; Peer Scorer
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
             Transparent Activity &amp; Peer Matching
           </h1>
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-ink-3 leading-relaxed max-w-2xl">
             MELO calculates interest alignment using objective factors: shared activity categories, mutual schedule overlap, and public venue proximity. Every recommendation shows you exactly <em>why</em> it was suggested.
           </p>
 
@@ -136,8 +140,8 @@ export const RecommendationsPage: React.FC = () => {
               onClick={() => setActiveTab('activities')}
               className={`rounded-2xl px-5 py-2.5 text-xs font-bold transition-all ${
                 activeTab === 'activities'
-                  ? 'bg-[#FF9B32] text-slate-950 shadow-md shadow-[#FF9B32]/25'
-                  : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                  ? 'bg-[#0095F6] text-white'
+                  : 'bg-surface-3 text-ink-2 hover:bg-surface-3'
               }`}
             >
               Recommended Activities ({activityItems.length})
@@ -146,17 +150,17 @@ export const RecommendationsPage: React.FC = () => {
               onClick={() => setActiveTab('peers')}
               className={`rounded-2xl px-5 py-2.5 text-xs font-bold transition-all ${
                 activeTab === 'peers'
-                  ? 'bg-[#FF9B32] text-slate-950 shadow-md shadow-[#FF9B32]/25'
-                  : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                  ? 'bg-[#0095F6] text-white'
+                  : 'bg-surface-3 text-ink-2 hover:bg-surface-3'
               }`}
             >
               Compatible Companions ({peerItems.length})
             </button>
             <button
               onClick={() => setShowTuner(!showTuner)}
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/15 transition"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-line-strong bg-surface px-4 py-2.5 text-xs font-semibold text-ink-2 hover:bg-surface-2 transition"
             >
-              <Sliders className="h-3.5 w-3.5 text-[#FF9B32]" />
+              <Sliders className="h-3.5 w-3.5 text-[#FF3040]" />
               <span>{showTuner ? 'Hide Weight Sliders' : 'Tune Factor Weights'}</span>
             </button>
           </div>
@@ -165,11 +169,11 @@ export const RecommendationsPage: React.FC = () => {
 
       {/* Interactive Weight Tuning Sliders Drawer */}
       {showTuner && (
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-soft space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="rounded-3xl border border-line/90 bg-surface p-6 shadow-soft space-y-4">
+          <div className="flex items-center justify-between border-b border-line pb-3">
             <div className="flex items-center gap-2">
-              <Sliders className="h-4 w-4 text-[#7137A8]" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+              <Sliders className="h-4 w-4 text-[#0095F6]" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
                 Custom Match Factor Weights
               </h3>
             </div>
@@ -180,21 +184,21 @@ export const RecommendationsPage: React.FC = () => {
                 setLocationWeight(20);
                 setCategoryWeight(10);
               }}
-              className="text-[11px] font-semibold text-[#7137A8] hover:underline"
+              className="text-xs font-semibold text-[#0095F6] hover:underline"
             >
               Reset to Defaults (40/30/20/10)
             </button>
           </div>
 
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-3">
             Adjust how much each factor impacts your match percentages in real time:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-bold text-slate-700">
+              <div className="flex justify-between text-xs font-bold text-ink-2">
                 <span>Interests Overlap</span>
-                <span className="text-[#7137A8]">{interestWeight}%</span>
+                <span className="text-[#0095F6]">{interestWeight}%</span>
               </div>
               <input
                 type="range"
@@ -203,14 +207,14 @@ export const RecommendationsPage: React.FC = () => {
                 step="5"
                 value={interestWeight}
                 onChange={(e) => setInterestWeight(Number(e.target.value))}
-                className="w-full accent-[#7137A8] cursor-pointer"
+                className="w-full accent-[#0095F6] cursor-pointer"
               />
             </div>
 
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-bold text-slate-700">
+              <div className="flex justify-between text-xs font-bold text-ink-2">
                 <span>Schedule Overlap</span>
-                <span className="text-[#9B51CA]">{scheduleWeight}%</span>
+                <span className="text-[#4CB5F9]">{scheduleWeight}%</span>
               </div>
               <input
                 type="range"
@@ -219,14 +223,14 @@ export const RecommendationsPage: React.FC = () => {
                 step="5"
                 value={scheduleWeight}
                 onChange={(e) => setScheduleWeight(Number(e.target.value))}
-                className="w-full accent-[#9B51CA] cursor-pointer"
+                className="w-full accent-[#4CB5F9] cursor-pointer"
               />
             </div>
 
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-bold text-slate-700">
+              <div className="flex justify-between text-xs font-bold text-ink-2">
                 <span>Locality / Proximity</span>
-                <span className="text-indigo-700">{locationWeight}%</span>
+                <span className="text-sky-700">{locationWeight}%</span>
               </div>
               <input
                 type="range"
@@ -240,7 +244,7 @@ export const RecommendationsPage: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-bold text-slate-700">
+              <div className="flex justify-between text-xs font-bold text-ink-2">
                 <span>Category Preference</span>
                 <span className="text-amber-700">{categoryWeight}%</span>
               </div>
@@ -258,50 +262,38 @@ export const RecommendationsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Model Transparency Formula Breakdown Card */}
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-soft space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 text-xs font-bold">
-              ∑
-            </span>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                Heuristic Scoring Formula
-              </h3>
-              <p className="text-[11px] text-slate-400">
-                Score S = 0.40 · S(interests) + 0.30 · S(schedule) + 0.20 · S(locality) + 0.10 · S(category)
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-[#F1EAF8] px-3 py-1 text-[11px] font-bold text-[#7137A8] border border-[#7137A8]/30">
-            Active Version: {actRecData?.algorithm_version || 'v1.0-deterministic'}
+      {/* How matches are scored */}
+      <details className="group rounded-3xl border border-line bg-surface p-5 shadow-soft">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-ink">
+          <span className="flex items-center gap-2">
+            <Info className="h-4 w-4 text-[#0095F6]" />
+            How matches are scored
           </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div className="rounded-2xl bg-[#F1EAF8] border border-[#7137A8]/20 p-3 space-y-1">
-            <span className="text-lg font-black text-[#7137A8]">{interestWeight}%</span>
-            <p className="text-[11px] font-bold text-[#321044]">Interest Overlap</p>
-            <p className="text-[10px] text-[#7137A8]">Jaccard common tags</p>
+          <ChevronDown className="h-4 w-4 text-ink-3 transition group-open:rotate-180" />
+        </summary>
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div className="rounded-2xl bg-surface-3 border border-[#0095F6]/20 p-3 space-y-1">
+            <span className="text-lg font-black text-[#0095F6]">{interestWeight}%</span>
+            <p className="text-xs font-bold text-ink">Interest Overlap</p>
+            <p className="text-xs text-[#0095F6]">Shared interests</p>
           </div>
-          <div className="rounded-2xl bg-[#F1EAF8]/60 border border-[#9B51CA]/20 p-3 space-y-1">
-            <span className="text-lg font-black text-[#9B51CA]">{scheduleWeight}%</span>
-            <p className="text-[11px] font-bold text-[#321044]">Schedule Overlap</p>
-            <p className="text-[10px] text-[#9B51CA]">Mutual time slots</p>
+          <div className="rounded-2xl bg-surface-3/60 border border-[#4CB5F9]/20 p-3 space-y-1">
+            <span className="text-lg font-black text-[#4CB5F9]">{scheduleWeight}%</span>
+            <p className="text-xs font-bold text-ink">Schedule Overlap</p>
+            <p className="text-xs text-[#4CB5F9]">Free at the same times</p>
           </div>
-          <div className="rounded-2xl bg-indigo-50/60 border border-indigo-100 p-3 space-y-1">
-            <span className="text-lg font-black text-indigo-700">{locationWeight}%</span>
-            <p className="text-[11px] font-bold text-indigo-900">Locality</p>
-            <p className="text-[10px] text-indigo-600">District proximity</p>
+          <div className="rounded-2xl bg-sky-50/60 border border-sky-100 p-3 space-y-1">
+            <span className="text-lg font-black text-sky-700">{locationWeight}%</span>
+            <p className="text-xs font-bold text-sky-900">Locality</p>
+            <p className="text-xs text-sky-600">Nearby areas</p>
           </div>
           <div className="rounded-2xl bg-amber-50/60 border border-amber-100 p-3 space-y-1">
             <span className="text-lg font-black text-amber-700">{categoryWeight}%</span>
-            <p className="text-[11px] font-bold text-amber-900">Category Affinity</p>
-            <p className="text-[10px] text-amber-600">Preferred outing types</p>
+            <p className="text-xs font-bold text-amber-900">Category Affinity</p>
+            <p className="text-xs text-amber-600">Preferred outing types</p>
           </div>
         </div>
-      </div>
+      </details>
 
       {/* Auth Banner if Guest */}
       {!isAuthenticated && (
@@ -327,7 +319,7 @@ export const RecommendationsPage: React.FC = () => {
       {activeTab === 'activities' ? (
         isActLoading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="h-8 w-8 text-[#7137A8] animate-spin" />
+            <Loader2 className="h-8 w-8 text-[#0095F6] animate-spin" />
           </div>
         ) : activityItems.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -336,84 +328,84 @@ export const RecommendationsPage: React.FC = () => {
               return (
                 <div
                   key={item.activity.id}
-                  className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-soft hover:shadow-glow transition space-y-4 flex flex-col justify-between"
+                  className="rounded-3xl border border-line/90 bg-surface p-6 shadow-soft hover:shadow-glow transition space-y-4 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     {/* Header with Match Score Badge */}
                     <div className="flex items-center justify-between">
-                      <span className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
-                        {item.activity.category.icon} {item.activity.category.name}
+                      <span className="rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
+                        <CategoryIcon icon={item.activity.category.icon} /> {item.activity.category.name}
                       </span>
-                      <div className="flex items-center gap-1.5 rounded-full bg-[#F1EAF8] border border-[#7137A8]/30 px-3 py-1 text-xs font-extrabold text-[#7137A8]">
+                      <div className="flex items-center gap-1.5 rounded-full bg-surface-3 border border-[#0095F6]/30 px-3 py-1 text-xs font-extrabold text-[#0095F6]">
                         <Sparkles className="h-3.5 w-3.5 text-amber-500" />
                         <span>{adjustedScore}% Match</span>
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900 leading-snug">
+                    <h3 className="text-base font-bold text-ink leading-snug">
                       {item.activity.title}
                     </h3>
-                    <p className="text-xs text-slate-500 line-clamp-2">
+                    <p className="text-xs text-ink-3 line-clamp-2">
                       {item.activity.description}
                     </p>
 
-                    <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-xs text-slate-700 flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-[#7137A8] shrink-0" />
-                      <span className="font-semibold text-slate-900">{item.activity.city}:</span>
-                      <span className="truncate text-slate-600">{item.activity.location_landmark}</span>
+                    <div className="rounded-xl bg-surface-2 border border-line p-2.5 text-xs text-ink-2 flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-[#0095F6] shrink-0" />
+                      <span className="font-semibold text-ink">{item.activity.city}:</span>
+                      <span className="truncate text-ink-3">{item.activity.location_landmark}</span>
                     </div>
 
                     {/* Factor Breakdown Bars */}
-                    <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-3 space-y-2">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <div className="rounded-2xl border border-line bg-surface-2/50 p-3 space-y-2">
+                      <p className="text-xs font-bold uppercase tracking-wider text-ink-4">
                         Scoring Breakdown
                       </p>
-                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                      <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Interests</span>
                             <span className="font-bold">{Math.round(item.breakdown.interest_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
-                              className="h-full bg-[#7137A8] rounded-full"
+                              className="h-full bg-[#0095F6] rounded-full"
                               style={{ width: `${item.breakdown.interest_score * 100}%` }}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Schedule</span>
                             <span className="font-bold">{Math.round(item.breakdown.schedule_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
-                              className="h-full bg-[#9B51CA] rounded-full"
+                              className="h-full bg-[#4CB5F9] rounded-full"
                               style={{ width: `${item.breakdown.schedule_score * 100}%` }}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Location</span>
                             <span className="font-bold">{Math.round(item.breakdown.location_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
-                              className="h-full bg-indigo-500 rounded-full"
+                              className="h-full bg-sky-500 rounded-full"
                               style={{ width: `${item.breakdown.location_score * 100}%` }}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Category</span>
                             <span className="font-bold">{Math.round(item.breakdown.category_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
                               className="h-full bg-amber-500 rounded-full"
                               style={{ width: `${item.breakdown.category_score * 100}%` }}
@@ -427,8 +419,8 @@ export const RecommendationsPage: React.FC = () => {
                     {item.explanations.length > 0 && (
                       <div className="space-y-1">
                         {item.explanations.map((exp, idx) => (
-                          <div key={idx} className="flex items-center gap-1.5 text-[11px] text-[#7137A8] font-medium">
-                            <CheckCircle2 className="h-3 w-3 text-[#7137A8] shrink-0" />
+                          <div key={idx} className="flex items-center gap-1.5 text-xs text-[#0095F6] font-medium">
+                            <CheckCircle2 className="h-3 w-3 text-[#0095F6] shrink-0" />
                             <span>{exp}</span>
                           </div>
                         ))}
@@ -436,13 +428,13 @@ export const RecommendationsPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-600">
+                  <div className="pt-3 border-t border-line flex items-center justify-between">
+                    <span className="text-xs font-semibold text-ink-3">
                       {item.activity.spots_left} spots left
                     </span>
                     <Link
                       to={`/activities/${item.activity.id}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-[#7137A8] transition"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-[#0095F6] transition"
                     >
                       <span>View Outing</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -453,10 +445,10 @@ export const RecommendationsPage: React.FC = () => {
             })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-12 text-center shadow-soft space-y-4">
-            <Compass className="h-12 w-12 text-[#7137A8] mx-auto" />
-            <h3 className="text-lg font-bold text-slate-900">No Matched Outings Yet</h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+          <div className="rounded-3xl border border-line/80 bg-surface p-12 text-center shadow-soft space-y-4">
+            <Compass className="h-12 w-12 text-[#0095F6] mx-auto" />
+            <h3 className="text-lg font-bold text-ink">No Matched Outings Yet</h3>
+            <p className="text-xs text-ink-3 max-w-md mx-auto">
               As more activities are created across different categories, our AI service will continuously rank the ones that best fit your profile.
             </p>
             <Link
@@ -471,7 +463,7 @@ export const RecommendationsPage: React.FC = () => {
         /* Peers Tab */
         isPeerLoading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="h-8 w-8 text-[#7137A8] animate-spin" />
+            <Loader2 className="h-8 w-8 text-[#0095F6] animate-spin" />
           </div>
         ) : peerItems.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -480,42 +472,42 @@ export const RecommendationsPage: React.FC = () => {
               return (
                 <div
                   key={peer.user_id}
-                  className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-soft hover:shadow-glow transition space-y-4 flex flex-col justify-between"
+                  className="rounded-3xl border border-line/90 bg-surface p-6 shadow-soft hover:shadow-glow transition space-y-4 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#7137A8] to-[#9B51CA] text-base font-bold text-white shadow-sm">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0095F6] text-base font-bold text-white shadow-sm">
                           {peer.display_name.charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <h3 className="text-sm font-bold text-slate-900">
+                          <h3 className="text-sm font-bold text-ink">
                             {peer.display_name} {peer.age ? `• ${peer.age} yrs` : ''}
                           </h3>
-                          <p className="text-[11px] text-slate-500">{peer.general_location}</p>
+                          <p className="text-xs text-ink-3">{peer.general_location}</p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1 rounded-full bg-[#F1EAF8] border border-[#7137A8]/30 px-3 py-1 text-xs font-extrabold text-[#7137A8]">
+                      <div className="flex items-center gap-1 rounded-full bg-surface-3 border border-[#0095F6]/30 px-3 py-1 text-xs font-extrabold text-[#0095F6]">
                         <Sparkles className="h-3.5 w-3.5 text-amber-500" />
                         <span>{adjustedScore}% Match</span>
                       </div>
                     </div>
 
                     {peer.bio && (
-                      <p className="text-xs text-slate-600 italic">"{peer.bio}"</p>
+                      <p className="text-xs text-ink-3 italic">"{peer.bio}"</p>
                     )}
 
                     {peer.shared_interests.length > 0 && (
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-xs font-bold uppercase tracking-wider text-ink-4">
                           Shared Hobbies &amp; Interests:
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {peer.shared_interests.map((interest, idx) => (
                             <span
                               key={idx}
-                              className="rounded-lg bg-[#F1EAF8] text-[#7137A8] border border-[#7137A8]/20 px-2 py-0.5 text-[10px] font-bold"
+                              className="rounded-lg bg-surface-3 text-[#0095F6] border border-[#0095F6]/20 px-2 py-0.5 text-xs font-bold"
                             >
                               {interest}
                             </span>
@@ -525,56 +517,56 @@ export const RecommendationsPage: React.FC = () => {
                     )}
 
                     {/* Factor Breakdown Bars */}
-                    <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-3 space-y-2">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <div className="rounded-2xl border border-line bg-surface-2/50 p-3 space-y-2">
+                      <p className="text-xs font-bold uppercase tracking-wider text-ink-4">
                         Scoring Breakdown
                       </p>
-                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                      <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Interests</span>
                             <span className="font-bold">{Math.round(peer.breakdown.interest_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
-                              className="h-full bg-[#7137A8] rounded-full"
+                              className="h-full bg-[#0095F6] rounded-full"
                               style={{ width: `${peer.breakdown.interest_score * 100}%` }}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Schedule</span>
                             <span className="font-bold">{Math.round(peer.breakdown.schedule_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
-                              className="h-full bg-[#9B51CA] rounded-full"
+                              className="h-full bg-[#4CB5F9] rounded-full"
                               style={{ width: `${peer.breakdown.schedule_score * 100}%` }}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Location</span>
                             <span className="font-bold">{Math.round(peer.breakdown.location_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
-                              className="h-full bg-indigo-500 rounded-full"
+                              className="h-full bg-sky-500 rounded-full"
                               style={{ width: `${peer.breakdown.location_score * 100}%` }}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex justify-between text-slate-600 mb-0.5">
+                          <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Category</span>
                             <span className="font-bold">{Math.round(peer.breakdown.category_score * 100)}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-200">
+                          <div className="h-1.5 w-full rounded-full bg-surface-3">
                             <div
                               className="h-full bg-amber-500 rounded-full"
                               style={{ width: `${peer.breakdown.category_score * 100}%` }}
@@ -588,8 +580,8 @@ export const RecommendationsPage: React.FC = () => {
                     {peer.explanations.length > 0 && (
                       <div className="space-y-1">
                         {peer.explanations.map((exp, idx) => (
-                          <div key={idx} className="flex items-center gap-1.5 text-[11px] text-[#7137A8] font-medium">
-                            <CheckCircle2 className="h-3 w-3 text-[#7137A8] shrink-0" />
+                          <div key={idx} className="flex items-center gap-1.5 text-xs text-[#0095F6] font-medium">
+                            <CheckCircle2 className="h-3 w-3 text-[#0095F6] shrink-0" />
                             <span>{exp}</span>
                           </div>
                         ))}
@@ -597,13 +589,13 @@ export const RecommendationsPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400 font-medium">
+                  <div className="pt-3 border-t border-line flex items-center justify-between">
+                    <span className="text-xs text-ink-4 font-medium">
                       Platonic Companion
                     </span>
                     <Link
                       to="/"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-[#7137A8] transition"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-[#0095F6] transition"
                     >
                       <span>Find Outings Together</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -614,10 +606,10 @@ export const RecommendationsPage: React.FC = () => {
             })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-12 text-center shadow-soft space-y-4">
-            <Users className="h-12 w-12 text-[#7137A8] mx-auto" />
-            <h3 className="text-lg font-bold text-slate-900">No Matched Companions Yet</h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+          <div className="rounded-3xl border border-line/80 bg-surface p-12 text-center shadow-soft space-y-4">
+            <Users className="h-12 w-12 text-[#0095F6] mx-auto" />
+            <h3 className="text-lg font-bold text-ink">No Matched Companions Yet</h3>
+            <p className="text-xs text-ink-3 max-w-md mx-auto">
               Our AI engine matches companions when mutual interests and weekly availability align. Update your profile availability slots to see more matches!
             </p>
             <Link

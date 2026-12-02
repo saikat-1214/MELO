@@ -50,22 +50,22 @@ export const ReportModal: React.FC<ReportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div className="w-full max-w-md rounded-3xl bg-surface p-6 shadow-2xl space-y-4">
+        <div className="flex items-center justify-between border-b border-line pb-3">
           <div className="flex items-center gap-2 text-rose-600 font-bold text-sm">
             <ShieldAlert className="h-5 w-5" />
             <span>Community Safety Report</span>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
+          <button onClick={onClose} className="text-ink-4 hover:text-ink-3">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {isSuccess ? (
           <div className="py-8 text-center space-y-3">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-[#7137A8]" />
-            <h4 className="text-sm font-bold text-slate-900">Report Submitted</h4>
-            <p className="text-xs text-slate-500">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-[#0095F6]" />
+            <h4 className="text-sm font-bold text-ink">Report Submitted</h4>
+            <p className="text-xs text-ink-3">
               Thank you for keeping our community safe. Our moderation team is reviewing this incident.
             </p>
           </div>
@@ -82,8 +82,8 @@ export const ReportModal: React.FC<ReportModalProps> = ({
             }}
             className="space-y-4"
           >
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Reporting: <strong className="text-slate-900">{targetName}</strong>. MELO has a strict zero-tolerance policy against dating behavior, harassment, and unsafe private meeting locations.
+            <p className="text-xs text-ink-3 leading-relaxed">
+              Reporting: <strong className="text-ink">{targetName}</strong>. MELO has a strict zero-tolerance policy against dating behavior, harassment, and unsafe private meeting locations.
             </p>
 
             {errorMsg && (
@@ -94,13 +94,13 @@ export const ReportModal: React.FC<ReportModalProps> = ({
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 Violation Category *
               </label>
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value as any)}
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs focus:border-[#7137A8] focus:outline-none focus:ring-2 focus:ring-[#7137A8]/20"
+                className="w-full rounded-xl border border-line-strong p-2.5 text-xs focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
               >
                 <option value="DATING_ATTEMPT">Dating / Romantic solicitation (Not allowed)</option>
                 <option value="INAPPROPRIATE_BEHAVIOR">Inappropriate or abusive behavior</option>
@@ -112,7 +112,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 Incident Description *
               </label>
               <textarea
@@ -121,7 +121,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe what happened so moderators can take appropriate action..."
-                className="w-full rounded-xl border border-slate-300 p-3 text-xs focus:border-[#7137A8] focus:outline-none focus:ring-2 focus:ring-[#7137A8]/20"
+                className="w-full rounded-xl border border-line-strong p-3 text-xs focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
               />
             </div>
 
@@ -129,7 +129,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                className="rounded-xl px-4 py-2 text-xs font-semibold text-ink-3 hover:bg-surface-3"
               >
                 Cancel
               </button>
