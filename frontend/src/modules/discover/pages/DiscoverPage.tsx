@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { apiClient } from '@/shared/api/client';
 import { ActivityListResponse, CategorySummary } from '@/shared/types/activity';
+import { categoryCover } from '@/shared/utils/categoryCover';
 import { PublicLandmarkMap } from '@/shared/components/PublicLandmarkMap';
 import {
   Compass,
@@ -117,38 +118,39 @@ export const DiscoverPage: React.FC = () => {
   return (
     <div className="space-y-10 pb-16">
       {/* Immersive Modern Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#121212] p-8 sm:p-12 lg:p-16 text-white shadow-2xl border border-[#121212]">
+      <section className="relative overflow-hidden rounded-3xl bg-surface p-8 sm:p-12 lg:p-16 text-ink shadow-sm border border-line">
+        <div className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)]" />
 
         <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide backdrop-blur-md border border-white/15">
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#FF3040]/10 px-4 py-1.5 text-xs font-semibold tracking-wide border border-[#FF3040]/20">
             <span className="flex h-2 w-2 rounded-full bg-[#FF3040] animate-pulse" />
             <span className="text-[#FF3040] font-bold">Platonic &amp; Activity-First</span>
-            <span className="text-slate-400">&bull;</span>
-            <span className="text-slate-200">Not A Dating Platform</span>
+            <span className="text-ink-4">&bull;</span>
+            <span className="text-ink-2">Not A Dating Platform</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
             Find companions for the experiences{' '}
-            <span className="text-white">
+            <span className="text-gradient-brand">
               you love.
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-200 font-normal max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-3 font-normal max-w-2xl leading-relaxed">
             From festival pandal hopping and stadium football matches to mountain treks and café visits — never miss an adventure simply because your friends are unavailable.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-4">
             <Link
               to="/activities/create"
-              className="inline-flex items-center gap-2.5 rounded-2xl bg-white hover:bg-[#EFEFEF] text-black px-6 py-3.5 text-sm font-bold shadow-lg active:scale-95 transition-all duration-200"
+              className="inline-flex items-center gap-2.5 rounded-2xl bg-[#0095F6] hover:bg-[#1877F2] text-white px-6 py-3.5 text-sm font-bold shadow-lg active:scale-95 transition-all duration-200"
             >
-              <PlusCircle className="h-5 w-5 text-slate-950" />
+              <PlusCircle className="h-5 w-5 text-white" />
               Organize a Meetup
             </Link>
             <Link
               to="/recommendations"
-              className="inline-flex items-center gap-2.5 rounded-2xl bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md border border-white/20 hover:bg-white/20 active:scale-95 transition-all duration-200"
+              className="inline-flex items-center gap-2.5 rounded-2xl bg-surface px-6 py-3.5 text-sm font-semibold text-ink-2 border border-line-strong hover:bg-surface-2 active:scale-95 transition-all duration-200"
             >
               <Sparkles className="h-5 w-5 text-[#FF3040]" />
               Try AI Matchmaker
@@ -156,7 +158,7 @@ export const DiscoverPage: React.FC = () => {
           </div>
 
           <div className="pt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-slate-400">Popular Outings:</span>
+            <span className="text-xs font-medium text-ink-4">Popular Outings:</span>
             {[
               { label: '🪔 Durga Puja Pandal Hopping', city: 'Kolkata' },
               { label: '⚽ 5-a-side Football Friendly', city: 'Bengaluru' },
@@ -165,7 +167,7 @@ export const DiscoverPage: React.FC = () => {
             ].map((tag, i) => (
               <span
                 key={i}
-                className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-200"
+                className="rounded-full bg-surface-2 border border-line px-3 py-1 text-xs text-ink-2"
               >
                 {tag.label}
               </span>
@@ -175,26 +177,26 @@ export const DiscoverPage: React.FC = () => {
       </section>
 
       {/* Trust & Architecture Diagnostic Bar */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur-sm p-4 shadow-soft">
+      <section className="rounded-2xl border border-line/80 bg-surface/90 backdrop-blur-sm p-4 shadow-soft">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-6 text-slate-600">
+          <div className="flex items-center gap-6 text-ink-3">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#0095F6]" />
-              <span className="font-semibold text-slate-900">Public Meeting Landmarks Only</span>
+              <span className="font-semibold text-ink">Public Meeting Landmarks Only</span>
             </div>
             <div className="flex items-center gap-2">
               <HeartHandshake className="h-4 w-4 text-[#0095F6]" />
-              <span className="font-semibold text-slate-900">Host Vetting &amp; Approvals</span>
+              <span className="font-semibold text-ink">Host Vetting &amp; Approvals</span>
             </div>
           </div>
 
           {/* Live Diagnostic Badges */}
           <div className="flex items-center gap-2 font-mono text-[11px]">
-            <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1">
-              <Server className="h-3.5 w-3.5 text-slate-500" />
-              <span className="text-slate-500">API:</span>
+            <div className="flex items-center gap-1.5 rounded-lg bg-surface-2 border border-line px-2.5 py-1">
+              <Server className="h-3.5 w-3.5 text-ink-3" />
+              <span className="text-ink-3">API:</span>
               {isHealthLoading ? (
-                <span className="text-slate-400">checking...</span>
+                <span className="text-ink-4">checking...</span>
               ) : health?.status === 'healthy' ? (
                 <span className="text-[#0095F6] font-bold flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#0095F6]" /> Online
@@ -206,11 +208,11 @@ export const DiscoverPage: React.FC = () => {
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1">
-              <Database className="h-3.5 w-3.5 text-slate-500" />
-              <span className="text-slate-500">DB:</span>
+            <div className="flex items-center gap-1.5 rounded-lg bg-surface-2 border border-line px-2.5 py-1">
+              <Database className="h-3.5 w-3.5 text-ink-3" />
+              <span className="text-ink-3">DB:</span>
               {isHealthLoading ? (
-                <span className="text-slate-400">checking...</span>
+                <span className="text-ink-4">checking...</span>
               ) : health?.database?.connected ? (
                 <span className="text-[#0095F6] font-bold flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#0095F6]" /> PostgreSQL ({health.database.latency_ms}ms)
@@ -230,36 +232,36 @@ export const DiscoverPage: React.FC = () => {
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-4" />
             <input
               type="text"
               placeholder="Search by activity name (e.g. Durga Puja, 5-a-side Football, Trek, Café)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 py-3 text-sm placeholder:text-slate-400 shadow-sm focus:border-[#0095F6] focus:outline-none focus:ring-4 focus:ring-[#0095F6]/10 transition"
+              className="w-full rounded-2xl border border-line bg-surface pl-11 pr-4 py-3 text-sm placeholder:text-ink-4 shadow-sm focus:border-[#0095F6] focus:outline-none focus:ring-4 focus:ring-[#0095F6]/10 transition"
             />
           </div>
 
           {/* City Quick Filter */}
           <div className="relative w-full lg:w-48">
-            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-4" />
             <input
               type="text"
               placeholder="City (e.g. Kolkata)"
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-3 py-3 text-sm placeholder:text-slate-400 shadow-sm focus:border-[#0095F6] focus:outline-none focus:ring-4 focus:ring-[#0095F6]/10 transition"
+              className="w-full rounded-2xl border border-line bg-surface pl-10 pr-3 py-3 text-sm placeholder:text-ink-4 shadow-sm focus:border-[#0095F6] focus:outline-none focus:ring-4 focus:ring-[#0095F6]/10 transition"
             />
           </div>
 
           {/* View Mode Toggle */}
-          <div className="flex items-center gap-1 bg-[#F5F5F5] p-1 rounded-2xl border border-[#DBDBDB] shrink-0">
+          <div className="flex items-center gap-1 bg-surface-3 p-1 rounded-2xl border border-line shrink-0">
             <button
               onClick={() => setViewMode('grid')}
               className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
                 viewMode === 'grid'
-                  ? 'bg-white text-[#0095F6] shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-surface text-[#0095F6] shadow-sm'
+                  : 'text-ink-3 hover:text-ink'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5 text-[#0095F6]" />
@@ -269,8 +271,8 @@ export const DiscoverPage: React.FC = () => {
               onClick={() => setViewMode('map')}
               className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
                 viewMode === 'map'
-                  ? 'bg-white text-[#0095F6] shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-surface text-[#0095F6] shadow-sm'
+                  : 'text-ink-3 hover:text-ink'
               }`}
             >
               <MapIcon className="h-3.5 w-3.5 text-[#0095F6]" />
@@ -288,7 +290,7 @@ export const DiscoverPage: React.FC = () => {
               className={`flex items-center gap-2 shrink-0 rounded-2xl px-4 py-2.5 text-xs font-bold transition-all ${
                 selectedCategory === cat.id
                   ? 'bg-[#0095F6] text-white shadow-md scale-105'
-                  : 'bg-white border border-[#DBDBDB] text-slate-700 hover:border-[#0095F6]/40 hover:bg-[#EFEFEF]/30'
+                  : 'bg-surface border border-line text-ink-2 hover:border-[#0095F6]/40 hover:bg-surface-3/30'
               }`}
             >
               <span>{cat.icon}</span>
@@ -301,7 +303,7 @@ export const DiscoverPage: React.FC = () => {
         {isActivitiesLoading ? (
           <div className="flex flex-col items-center justify-center py-20 space-y-3">
             <Loader2 className="h-8 w-8 text-[#0095F6] animate-spin" />
-            <p className="text-xs text-slate-500 font-medium">Loading live activities...</p>
+            <p className="text-xs text-ink-3 font-medium">Loading live activities...</p>
           </div>
         ) : activities.length > 0 ? (
           viewMode === 'map' ? (
@@ -311,12 +313,13 @@ export const DiscoverPage: React.FC = () => {
             {activities.map((act) => (
               <div
                 key={act.id}
-                className="group flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-soft hover:shadow-melo hover:border-[#0095F6]/30 transition-all duration-300"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-3xl border border-line/90 bg-surface p-6 shadow-soft hover:shadow-melo hover:border-[#0095F6]/30 transition-all duration-300"
               >
+                <div className={`absolute inset-x-0 top-0 h-1.5 ${categoryCover(act.category.slug)}`} />
                 <div className="space-y-4">
                   {/* Category & Status Header */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
                       <span>{act.category.icon}</span>
                       <span>{act.category.name}</span>
                     </span>
@@ -327,7 +330,7 @@ export const DiscoverPage: React.FC = () => {
                           act.viewer_status === 'HOST'
                             ? 'bg-sky-100 text-sky-800'
                             : act.viewer_status === 'MEMBER'
-                            ? 'bg-[#EFEFEF] text-[#0095F6]'
+                            ? 'bg-surface-3 text-[#0095F6]'
                             : 'bg-amber-100 text-amber-800'
                         }`}
                       >
@@ -342,37 +345,37 @@ export const DiscoverPage: React.FC = () => {
 
                   {/* Title & Description */}
                   <div className="space-y-1.5">
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0095F6] transition leading-snug line-clamp-2">
+                    <h3 className="text-base font-bold text-ink group-hover:text-[#0095F6] transition leading-snug line-clamp-2">
                       {act.title}
                     </h3>
-                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-ink-3 line-clamp-2 leading-relaxed">
                       {act.description}
                     </p>
                   </div>
 
                   {/* Public Landmark */}
-                  <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 flex items-center gap-2 text-xs text-slate-700">
+                  <div className="rounded-xl bg-surface-2 border border-line p-2.5 flex items-center gap-2 text-xs text-ink-2">
                     <MapPin className="h-4 w-4 text-[#FF3040] shrink-0" />
-                    <span className="font-semibold text-slate-900">{act.city}:</span>
-                    <span className="truncate text-slate-600">{act.location_landmark}</span>
+                    <span className="font-semibold text-ink">{act.city}:</span>
+                    <span className="truncate text-ink-3">{act.location_landmark}</span>
                   </div>
 
                   {/* Schedule */}
-                  <div className="flex items-center gap-4 text-xs text-slate-600">
+                  <div className="flex items-center gap-4 text-xs text-ink-3">
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                      <Calendar className="h-3.5 w-3.5 text-ink-4" />
                       {formatCardDate(act.start_time)}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-slate-400" />
+                      <Clock className="h-3.5 w-3.5 text-ink-4" />
                       {formatCardTime(act.start_time)}
                     </span>
                   </div>
 
                   {/* Spots remaining progress */}
                   <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                      <span className="flex items-center gap-1 text-slate-700">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-ink-3">
+                      <span className="flex items-center gap-1 text-ink-2">
                         <Users className="h-3.5 w-3.5 text-[#0095F6]" />
                         {act.participant_count} / {act.max_participants} Attending
                       </span>
@@ -380,7 +383,7 @@ export const DiscoverPage: React.FC = () => {
                         {act.spots_left} spots left
                       </span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
                       <div
                         className="h-full bg-[#0095F6] rounded-full transition-all"
                         style={{
@@ -392,7 +395,7 @@ export const DiscoverPage: React.FC = () => {
                 </div>
 
                 {/* Host Footer & Action Button */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#121212] text-xs font-bold text-white">
                       {act.host.avatar_url ? (
@@ -402,8 +405,8 @@ export const DiscoverPage: React.FC = () => {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900 truncate">{act.host.display_name}</p>
-                      <p className="text-[10px] text-slate-400">Organizer</p>
+                      <p className="text-xs font-bold text-ink truncate">{act.host.display_name}</p>
+                      <p className="text-[10px] text-ink-4">Organizer</p>
                     </div>
                   </div>
 
@@ -421,9 +424,9 @@ export const DiscoverPage: React.FC = () => {
           )
         ) : (
           /* Contextual Empty State */
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-14 text-center shadow-soft">
+          <div className="rounded-3xl border border-line/90 bg-surface p-8 sm:p-14 text-center shadow-soft">
             <div className="max-w-xl mx-auto space-y-5">
-              <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#FAFAFA] text-[#0095F6] shadow-inner">
+              <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-surface-2 text-[#0095F6] shadow-inner">
                 <Compass className="h-10 w-10 text-[#0095F6]" />
                 <div className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs font-bold shadow">
                   +
@@ -431,10 +434,10 @@ export const DiscoverPage: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-xl font-extrabold text-slate-900">
+                <h3 className="text-xl font-extrabold text-ink">
                   Be the Spark in Your City
                 </h3>
-                <p className="text-sm text-slate-500 leading-relaxed">
+                <p className="text-sm text-ink-3 leading-relaxed">
                   No activities found matching your filters. Planning to visit pandals during Durga Puja, organize a weekend football match, or try a new café? Host the activity and let companions find you!
                 </p>
               </div>
@@ -449,28 +452,28 @@ export const DiscoverPage: React.FC = () => {
                 </Link>
                 <Link
                   to="/recommendations"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-line-strong bg-surface px-6 py-3 text-xs font-semibold text-ink-2 hover:bg-surface-2 transition"
                 >
                   <Sparkles className="h-4 w-4 text-[#0095F6]" />
                   Explore AI Matches
                 </Link>
               </div>
 
-              <div className="pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-                <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
+              <div className="pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                <div className="rounded-xl bg-surface-2 p-3.5 border border-line">
                   <span className="text-base">🪔</span>
-                  <p className="text-xs font-bold text-slate-900 mt-1">Festival Trails</p>
-                  <p className="text-[11px] text-slate-500">Group pandal hopping with fellow culture enthusiasts</p>
+                  <p className="text-xs font-bold text-ink mt-1">Festival Trails</p>
+                  <p className="text-[11px] text-ink-3">Group pandal hopping with fellow culture enthusiasts</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
+                <div className="rounded-xl bg-surface-2 p-3.5 border border-line">
                   <span className="text-base">⚽</span>
-                  <p className="text-xs font-bold text-slate-900 mt-1">Sports &amp; Fitness</p>
-                  <p className="text-[11px] text-slate-500">Never cancel turf football because someone bailed</p>
+                  <p className="text-xs font-bold text-ink mt-1">Sports &amp; Fitness</p>
+                  <p className="text-[11px] text-ink-3">Never cancel turf football because someone bailed</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
+                <div className="rounded-xl bg-surface-2 p-3.5 border border-line">
                   <span className="text-base">☕</span>
-                  <p className="text-xs font-bold text-slate-900 mt-1">Café Hopping</p>
-                  <p className="text-[11px] text-slate-500">Explore hidden gems and specialty brews together</p>
+                  <p className="text-xs font-bold text-ink mt-1">Café Hopping</p>
+                  <p className="text-[11px] text-ink-3">Explore hidden gems and specialty brews together</p>
                 </div>
               </div>
             </div>

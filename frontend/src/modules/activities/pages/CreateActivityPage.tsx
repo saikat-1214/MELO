@@ -250,12 +250,12 @@ export const CreateActivityPage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="max-w-md mx-auto py-12">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-soft space-y-4">
+        <div className="rounded-3xl border border-line bg-surface p-8 text-center shadow-soft space-y-4">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
             <AlertCircle className="h-7 w-7" />
           </div>
-          <h2 className="text-lg font-bold text-slate-900">Sign In Required</h2>
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <h2 className="text-lg font-bold text-ink">Sign In Required</h2>
+          <p className="text-xs text-ink-3 leading-relaxed">
             You must be signed in with a completed user profile to host activities and lead meetups.
           </p>
           <div className="pt-2">
@@ -274,13 +274,13 @@ export const CreateActivityPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto py-6 space-y-8">
       {/* Page Header */}
-      <div className="border-b border-[#DBDBDB] pb-5">
+      <div className="border-b border-line pb-5">
         <div className="inline-flex items-center gap-2 text-[#0095F6] text-xs font-bold uppercase tracking-wider mb-1">
           <Sparkles className="h-4 w-4" />
           Lead a Community Meetup
         </div>
-        <h1 className="text-3xl font-extrabold text-[#262626]">Host a Real-World Activity</h1>
-        <p className="text-sm text-[#525252] mt-1">
+        <h1 className="text-3xl font-extrabold text-ink">Host a Real-World Activity</h1>
+        <p className="text-sm text-ink-3 mt-1">
           Organize an outing for festival visits, sports, treks, or café exploration and connect with companions.
         </p>
       </div>
@@ -306,8 +306,8 @@ export const CreateActivityPage: React.FC = () => {
       {/* Main Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Category Picker Cards */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
-          <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-soft space-y-3">
+          <label className="block text-xs font-bold text-ink-2 uppercase tracking-wider">
             1. Select Category *
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -318,8 +318,8 @@ export const CreateActivityPage: React.FC = () => {
                 onClick={() => setCategoryId(cat.id)}
                 className={`flex items-center gap-2.5 p-3 rounded-xl border text-left text-xs font-semibold transition-all ${
                   categoryId === cat.id
-                    ? 'border-[#0095F6] bg-[#EFEFEF] text-[#121212] shadow-sm ring-2 ring-[#0095F6]/20'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-[#0095F6]/40 hover:bg-[#EFEFEF]/40'
+                    ? 'border-[#0095F6] bg-surface-3 text-ink shadow-sm ring-2 ring-[#0095F6]/20'
+                    : 'border-line bg-surface text-ink-2 hover:border-[#0095F6]/40 hover:bg-surface-3/40'
                 }`}
               >
                 <span className="text-base">{cat.icon === 'sparkles' ? '🪔' : cat.icon === 'activity' ? '⚽' : cat.icon === 'compass' ? '🏔️' : cat.icon === 'coffee' ? '☕' : cat.icon === 'gamepad-2' ? '🎮' : '📚'}</span>
@@ -330,13 +330,13 @@ export const CreateActivityPage: React.FC = () => {
         </div>
 
         {/* Title & Description */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
-          <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-soft space-y-4">
+          <label className="block text-xs font-bold text-ink-2 uppercase tracking-wider">
             2. Activity Details
           </label>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-ink-2 mb-1">
               Title *
             </label>
             <input
@@ -345,12 +345,12 @@ export const CreateActivityPage: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Durga Puja Pandal Hopping – North Kolkata"
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-ink-2 mb-1">
               Description *
             </label>
             <textarea
@@ -359,13 +359,13 @@ export const CreateActivityPage: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe the plan, what pandals or spots you'll cover, what to expect, and how the group will explore together..."
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+              className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
             />
           </div>
 
           {/* Quick Preset Buttons */}
           <div className="pt-2">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2">
+            <span className="text-[11px] font-bold text-ink-3 uppercase tracking-wider block mb-2">
               ⚡ Quick Outing Ideas &amp; Itineraries:
             </span>
             <div className="flex flex-wrap gap-2">
@@ -388,7 +388,7 @@ export const CreateActivityPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => loadPresetItinerary('photo-walk')}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#EFEFEF] border border-[#0095F6]/30 px-3 py-1.5 text-xs font-semibold text-[#0095F6] hover:bg-[#DBDBDB] transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-surface-3 border border-[#0095F6]/30 px-3 py-1.5 text-xs font-semibold text-[#0095F6] hover:bg-[#DBDBDB] transition"
               >
                 <span>📷</span>
                 <span>Riverside Photo Walk</span>
@@ -397,11 +397,11 @@ export const CreateActivityPage: React.FC = () => {
           </div>
 
           {/* Multi-Stop Itinerary Builder Section */}
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-3">
+          <div className="rounded-2xl border border-line/80 bg-surface-2/70 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Route className="h-4 w-4 text-[#0095F6]" />
-                <span className="text-xs font-bold text-slate-800">
+                <span className="text-xs font-bold text-ink-2">
                   Multi-Stop Itinerary (Festivals, Trails &amp; Crawls)
                 </span>
               </div>
@@ -421,26 +421,26 @@ export const CreateActivityPage: React.FC = () => {
 
             {showItineraryBuilder && (
               <div className="space-y-3 pt-1">
-                <p className="text-[11px] text-slate-500 leading-relaxed">
+                <p className="text-[11px] text-ink-3 leading-relaxed">
                   Map out the sequence of spots (pandals, cafes, landmarks) so companions know the route and timings.
                 </p>
 
                 {itineraryStops.map((stop, idx) => (
                   <div
                     key={stop.id}
-                    className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5 shadow-xs"
+                    className="rounded-xl border border-line bg-surface p-3.5 space-y-2.5 shadow-xs"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#EFEFEF] text-[11px] font-extrabold text-[#0095F6]">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface-3 text-[11px] font-extrabold text-[#0095F6]">
                           {idx + 1}
                         </span>
-                        <span className="text-xs font-bold text-slate-700">Stop #{idx + 1}</span>
+                        <span className="text-xs font-bold text-ink-2">Stop #{idx + 1}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleRemoveStop(stop.id)}
-                        className="text-slate-400 hover:text-rose-600 transition"
+                        className="text-ink-4 hover:text-rose-600 transition"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -453,18 +453,18 @@ export const CreateActivityPage: React.FC = () => {
                           placeholder="Landmark name (e.g. Bagbazar Sarbojanin)"
                           value={stop.name}
                           onChange={(e) => handleUpdateStop(stop.id, 'name', e.target.value)}
-                          className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs focus:border-[#0095F6] focus:outline-none focus:ring-1 focus:ring-[#0095F6]"
+                          className="w-full rounded-lg border border-line px-3 py-1.5 text-xs focus:border-[#0095F6] focus:outline-none focus:ring-1 focus:ring-[#0095F6]"
                         />
                       </div>
                       <div>
                         <div className="relative">
-                          <Clock className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                          <Clock className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-ink-4" />
                           <input
                             type="text"
                             placeholder="e.g. 05:00 PM"
                             value={stop.time}
                             onChange={(e) => handleUpdateStop(stop.id, 'time', e.target.value)}
-                            className="w-full rounded-lg border border-slate-200 pl-8 pr-3 py-1.5 text-xs focus:border-[#0095F6] focus:outline-none focus:ring-1 focus:ring-[#0095F6]"
+                            className="w-full rounded-lg border border-line pl-8 pr-3 py-1.5 text-xs focus:border-[#0095F6] focus:outline-none focus:ring-1 focus:ring-[#0095F6]"
                           />
                         </div>
                       </div>
@@ -475,7 +475,7 @@ export const CreateActivityPage: React.FC = () => {
                       placeholder="Highlight / activity note (e.g. Meet at gate, explore traditional idol & dhaak)"
                       value={stop.activityNote}
                       onChange={(e) => handleUpdateStop(stop.id, 'activityNote', e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-600 focus:border-[#0095F6] focus:outline-none focus:ring-1 focus:ring-[#0095F6]"
+                      className="w-full rounded-lg border border-line px-3 py-1.5 text-xs text-ink-3 focus:border-[#0095F6] focus:outline-none focus:ring-1 focus:ring-[#0095F6]"
                     />
                   </div>
                 ))}
@@ -483,7 +483,7 @@ export const CreateActivityPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleAddStop}
-                  className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#0095F6]/40 bg-[#EFEFEF]/50 py-2 text-xs font-bold text-[#0095F6] hover:bg-[#EFEFEF] transition"
+                  className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#0095F6]/40 bg-surface-3/50 py-2 text-xs font-bold text-[#0095F6] hover:bg-surface-3 transition"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Another Stop
@@ -494,31 +494,31 @@ export const CreateActivityPage: React.FC = () => {
         </div>
 
         {/* Location & Public Landmark */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
-          <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-soft space-y-4">
+          <label className="block text-xs font-bold text-ink-2 uppercase tracking-wider">
             3. Where will you meet?
           </label>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 General Locality / Area *
               </label>
               <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-4" />
                 <input
                   type="text"
                   required
                   value={generalLocation}
                   onChange={(e) => setGeneralLocation(e.target.value)}
                   placeholder="e.g. North Kolkata"
-                  className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+                  className="w-full rounded-xl border border-line-strong bg-surface pl-10 pr-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 Designated Public Meeting Point *
               </label>
               <input
@@ -527,21 +527,21 @@ export const CreateActivityPage: React.FC = () => {
                 value={publicMeetingPoint}
                 onChange={(e) => setPublicMeetingPoint(e.target.value)}
                 placeholder="e.g. Shyambazar Five Point Crossing (Metro Gate 1)"
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
               />
             </div>
           </div>
         </div>
 
         {/* Schedule & Capacity */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
-          <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-soft space-y-4">
+          <label className="block text-xs font-bold text-ink-2 uppercase tracking-wider">
             4. When &amp; Group Size
           </label>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 Start Date &amp; Time *
               </label>
               <input
@@ -549,12 +549,12 @@ export const CreateActivityPage: React.FC = () => {
                 required
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 End Date &amp; Time *
               </label>
               <input
@@ -562,17 +562,17 @@ export const CreateActivityPage: React.FC = () => {
                 required
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
               />
             </div>
           </div>
 
           <div className="pt-2">
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold text-slate-700">
+              <label className="text-xs font-semibold text-ink-2">
                 Participant Capacity Limit: <span className="text-[#0095F6] font-bold">{capacity} members</span>
               </label>
-              <span className="text-[11px] text-slate-400">Keep small for cohesive groups (2-20)</span>
+              <span className="text-[11px] text-ink-4">Keep small for cohesive groups (2-20)</span>
             </div>
             <input
               type="range"
@@ -586,25 +586,25 @@ export const CreateActivityPage: React.FC = () => {
         </div>
 
         {/* Conduct Rules & Guidelines */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
-          <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-soft space-y-4">
+          <label className="block text-xs font-bold text-ink-2 uppercase tracking-wider">
             5. Group Expectations &amp; Guidelines
           </label>
           <textarea
             rows={3}
             value={rules}
             onChange={(e) => setRules(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+            className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
           />
 
-          <label className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <label className="flex items-start gap-3 p-3 rounded-xl bg-surface-2 border border-line cursor-pointer">
             <input
               type="checkbox"
               checked={agreedToGuidelines}
               onChange={(e) => setAgreedToGuidelines(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-[#0095F6] focus:ring-[#0095F6] mt-0.5"
+              className="h-4 w-4 rounded border-line-strong text-[#0095F6] focus:ring-[#0095F6] mt-0.5"
             />
-            <span className="text-xs text-slate-700 leading-relaxed">
+            <span className="text-xs text-ink-2 leading-relaxed">
               I certify that this activity is purely for platonic shared interests and real-world experiences, adheres to public safety rules, and will not be used for commercial solicitation or dating.
             </span>
           </label>

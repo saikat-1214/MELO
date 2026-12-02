@@ -16,7 +16,7 @@ export const SafetyGuidelinesPage: React.FC = () => {
       desc: 'All activities mandate recognizable public meeting spots (e.g. Metro Gates, Malls, Stadium Box Offices). Never agree to meet at private residential homes or secluded areas.',
       icon: MapPin,
       badge: 'Mandatory',
-      badgeColor: 'bg-[#EFEFEF] text-[#0095F6]',
+      badgeColor: 'bg-surface-3 text-[#0095F6]',
     },
     {
       title: 'Strictly Platonic Friendship',
@@ -51,15 +51,15 @@ export const SafetyGuidelinesPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-10 py-6 pb-16">
       {/* Header */}
-      <div className="border-b border-[#DBDBDB] pb-6">
+      <div className="border-b border-line pb-6">
         <div className="inline-flex items-center gap-2 text-[#0095F6] text-xs font-bold uppercase tracking-wider mb-2">
           <ShieldCheck className="h-5 w-5 text-[#0095F6]" />
           Community Trust &amp; Safety Charter
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#262626] tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
           Safety Standards &amp; Code of Conduct
         </h1>
-        <p className="text-sm sm:text-base text-[#525252] mt-2 leading-relaxed">
+        <p className="text-sm sm:text-base text-ink-3 mt-2 leading-relaxed">
           Your physical security and emotional comfort are paramount. MELO enforces rigorous standards so everyone can enjoy real-world companionship safely.
         </p>
       </div>
@@ -71,10 +71,10 @@ export const SafetyGuidelinesPage: React.FC = () => {
           return (
             <div
               key={idx}
-              className="rounded-2xl border border-[#DBDBDB] bg-white p-6 shadow-soft space-y-4 hover:shadow-md transition"
+              className="rounded-2xl border border-line bg-surface p-6 shadow-soft space-y-4 hover:shadow-md transition"
             >
               <div className="flex items-center justify-between">
-                <div className="h-11 w-11 rounded-xl bg-[#EFEFEF] text-[#0095F6] flex items-center justify-center border border-[#0095F6]/20">
+                <div className="h-11 w-11 rounded-xl bg-surface-3 text-[#0095F6] flex items-center justify-center border border-[#0095F6]/20">
                   <Icon className="h-5 w-5 text-[#0095F6]" />
                 </div>
                 <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${rule.badgeColor}`}>
@@ -82,8 +82,8 @@ export const SafetyGuidelinesPage: React.FC = () => {
                 </span>
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">{rule.title}</h2>
-                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{rule.desc}</p>
+                <h2 className="text-base font-bold text-ink">{rule.title}</h2>
+                <p className="text-xs text-ink-3 mt-1.5 leading-relaxed">{rule.desc}</p>
               </div>
             </div>
           );
@@ -98,7 +98,7 @@ export const SafetyGuidelinesPage: React.FC = () => {
           </div>
           <div>
             <h2 className="text-lg font-bold text-white">How Reporting &amp; Moderation Works</h2>
-            <p className="text-xs text-[#A8A8A8]">Rapid investigation and bidirectional blocking</p>
+            <p className="text-xs text-ink-4">Rapid investigation and bidirectional blocking</p>
           </div>
         </div>
 

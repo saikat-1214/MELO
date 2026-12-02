@@ -251,17 +251,17 @@ export const RegisterPage: React.FC = () => {
   if (authStep === 'verify_otp') {
     return (
       <div className="max-w-md mx-auto py-8">
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-8 shadow-soft space-y-6">
+        <div className="rounded-3xl border border-line/90 bg-surface p-8 shadow-soft space-y-6">
           <div className="text-center space-y-2">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FAFAFA] text-[#0095F6] shadow-sm border border-[#0095F6]/20">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-2 text-[#0095F6] shadow-sm border border-[#0095F6]/20">
               <KeyRound className="h-7 w-7" />
             </div>
-            <h1 className="text-2xl font-extrabold text-[#262626] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-ink tracking-tight">
               Verify Your Email
             </h1>
-            <p className="text-xs text-[#525252] leading-relaxed">
+            <p className="text-xs text-ink-3 leading-relaxed">
               We sent a 6-digit confirmation code to{' '}
-              <span className="font-bold text-[#262626]">{registeredEmail}</span>.
+              <span className="font-bold text-ink">{registeredEmail}</span>.
               Enter it below to verify your inbox.
             </p>
           </div>
@@ -292,11 +292,11 @@ export const RegisterPage: React.FC = () => {
           )}
 
           {/* Notice to check inbox */}
-          <div className="rounded-2xl border border-[#0095F6]/20 bg-[#EFEFEF]/70 p-3.5 text-xs text-[#121212] flex items-start gap-2.5">
+          <div className="rounded-2xl border border-[#0095F6]/20 bg-surface-3/70 p-3.5 text-xs text-ink flex items-start gap-2.5">
             <Mail className="h-4 w-4 shrink-0 mt-0.5 text-[#0095F6]" />
             <div>
-              <p className="font-semibold text-[#121212]">Check your email inbox or spam folder</p>
-              <p className="text-[11px] text-[#525252] mt-0.5">
+              <p className="font-semibold text-ink">Check your email inbox or spam folder</p>
+              <p className="text-[11px] text-ink-3 mt-0.5">
                 We've sent an email containing your 6-digit confirmation code. If the email doesn't exist or is unreachable, the code will not arrive.
               </p>
             </div>
@@ -310,7 +310,7 @@ export const RegisterPage: React.FC = () => {
           )}
 
           {resendMessage && (
-            <div className="rounded-2xl border border-[#0095F6]/30 bg-[#EFEFEF] p-3 text-xs text-[#0095F6] flex items-center gap-2">
+            <div className="rounded-2xl border border-[#0095F6]/30 bg-surface-3 p-3 text-xs text-[#0095F6] flex items-center gap-2">
               <Check className="h-4 w-4 text-[#0095F6] shrink-0" />
               <span>{resendMessage}</span>
             </div>
@@ -318,7 +318,7 @@ export const RegisterPage: React.FC = () => {
 
           <form onSubmit={handleVerifyOtpSubmit} className="space-y-6">
             <div>
-              <label className="block text-center text-xs font-semibold text-slate-700 mb-3">
+              <label className="block text-center text-xs font-semibold text-ink-2 mb-3">
                 Enter 6-Digit Code
               </label>
               <div className="flex justify-center gap-2.5">
@@ -332,7 +332,7 @@ export const RegisterPage: React.FC = () => {
                     value={digit}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                    className="h-12 w-11 rounded-xl border border-slate-300 bg-white text-center text-lg font-mono font-bold text-slate-900 shadow-sm focus:border-[#0095F6] focus:outline-none focus:ring-4 focus:ring-[#0095F6]/10 transition"
+                    className="h-12 w-11 rounded-xl border border-line-strong bg-surface text-center text-lg font-mono font-bold text-ink shadow-sm focus:border-[#0095F6] focus:outline-none focus:ring-4 focus:ring-[#0095F6]/10 transition"
                   />
                 ))}
               </div>
@@ -355,12 +355,12 @@ export const RegisterPage: React.FC = () => {
           </form>
 
           <div className="text-center space-y-2">
-            <p className="text-xs text-slate-500">Didn't receive the code?</p>
+            <p className="text-xs text-ink-3">Didn't receive the code?</p>
             <button
               type="button"
               disabled={resendCooldown > 0 || isResending}
               onClick={handleResendOtp}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095F6] hover:text-[#1877F2] disabled:text-slate-400 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095F6] hover:text-[#1877F2] disabled:text-ink-4 transition"
             >
               <RotateCw className={`h-3.5 w-3.5 ${isResending ? 'animate-spin' : ''}`} />
               {resendCooldown > 0
@@ -369,11 +369,11 @@ export const RegisterPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="border-t border-slate-100 pt-3 text-center">
+          <div className="border-t border-line pt-3 text-center">
             <button
               type="button"
               onClick={() => setAuthStep('form')}
-              className="text-xs font-medium text-slate-500 hover:text-slate-700"
+              className="text-xs font-medium text-ink-3 hover:text-ink-2"
             >
               &larr; Use a different email address
             </button>
@@ -388,13 +388,13 @@ export const RegisterPage: React.FC = () => {
   // ==========================================
   return (
     <div className="max-w-md mx-auto py-8">
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-8 shadow-soft space-y-6">
+      <div className="rounded-3xl border border-line/90 bg-surface p-8 shadow-soft space-y-6">
         <div className="text-center space-y-2">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FAFAFA] text-[#0095F6] shadow-sm border border-[#0095F6]/20">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-2 text-[#0095F6] shadow-sm border border-[#0095F6]/20">
             <Users className="h-7 w-7" />
           </div>
-          <h1 className="text-2xl font-extrabold text-[#262626] tracking-tight">Create an Account</h1>
-          <p className="text-xs text-[#525252]">
+          <h1 className="text-2xl font-extrabold text-ink tracking-tight">Create an Account</h1>
+          <p className="text-xs text-ink-3">
             Join the community to find real-world companions for shared experiences.
           </p>
         </div>
@@ -412,12 +412,12 @@ export const RegisterPage: React.FC = () => {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-ink-2">
                 Email Address *
               </label>
 
               {isCheckingEmail && (
-                <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                <span className="text-[10px] text-ink-4 flex items-center gap-1">
                   <Loader2 className="h-2.5 w-2.5 animate-spin text-[#0095F6]" />
                   Checking...
                 </span>
@@ -437,15 +437,15 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-4" />
               <input
                 type="email"
                 {...register('email')}
                 placeholder="you@example.com"
-                className={`w-full rounded-xl border bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-4 transition ${
+                className={`w-full rounded-xl border bg-surface pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-4 transition ${
                   errors.email || (emailCheckResult && (!emailCheckResult.is_valid || !emailCheckResult.is_available))
                     ? 'border-red-300 focus:border-red-500 focus:ring-red-500/10'
-                    : 'border-slate-300 focus:border-[#0095F6] focus:ring-[#0095F6]/10'
+                    : 'border-line-strong focus:border-[#0095F6] focus:ring-[#0095F6]/10'
                 }`}
               />
             </div>
@@ -481,19 +481,19 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-ink-2 mb-1">
               Password *
             </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-4" />
               <input
                 type="password"
                 {...register('password')}
                 placeholder="At least 8 characters"
-                className={`w-full rounded-xl border bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-4 transition ${
+                className={`w-full rounded-xl border bg-surface pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-4 transition ${
                   errors.password
                     ? 'border-red-300 focus:border-red-500 focus:ring-red-500/10'
-                    : 'border-slate-300 focus:border-[#0095F6] focus:ring-[#0095F6]/10'
+                    : 'border-line-strong focus:border-[#0095F6] focus:ring-[#0095F6]/10'
                 }`}
               />
             </div>
@@ -503,19 +503,19 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-ink-2 mb-1">
               Confirm Password *
             </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-4" />
               <input
                 type="password"
                 {...register('confirmPassword')}
                 placeholder="Repeat password"
-                className={`w-full rounded-xl border bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-4 transition ${
+                className={`w-full rounded-xl border bg-surface pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-4 transition ${
                   errors.confirmPassword
                     ? 'border-red-300 focus:border-red-500 focus:ring-red-500/10'
-                    : 'border-slate-300 focus:border-[#0095F6] focus:ring-[#0095F6]/10'
+                    : 'border-line-strong focus:border-[#0095F6] focus:ring-[#0095F6]/10'
                 }`}
               />
             </div>
@@ -543,14 +543,14 @@ export const RegisterPage: React.FC = () => {
           </button>
         </form>
 
-        <div className="text-center text-xs text-slate-500">
+        <div className="text-center text-xs text-ink-3">
           Already have an account?{' '}
           <Link to="/login" className="font-bold text-[#0095F6] hover:text-[#1877F2]">
             Sign In
           </Link>
         </div>
 
-        <div className="rounded-2xl bg-[#EFEFEF]/60 p-3.5 text-[11px] text-[#525252] flex items-center gap-2.5 border border-[#0095F6]/15">
+        <div className="rounded-2xl bg-surface-3/60 p-3.5 text-[11px] text-ink-3 flex items-center gap-2.5 border border-[#0095F6]/15">
           <ShieldCheck className="h-5 w-5 text-[#0095F6] shrink-0" />
           <span>
             Real-time MX verification, disposable domain blocking, and 6-digit OTP verification protect community integrity.

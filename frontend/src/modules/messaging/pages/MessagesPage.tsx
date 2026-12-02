@@ -153,39 +153,39 @@ export const MessagesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="border-b border-slate-200/80 pb-4">
+      <div className="border-b border-line/80 pb-4">
         <div className="flex items-center gap-2 text-[#0095F6] text-xs font-bold uppercase tracking-wider mb-1">
           <MessageSquare className="h-4 w-4" />
           Real-Time Coordination
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900">Activity Group Chats</h1>
-        <p className="text-sm text-slate-500 mt-1">
+        <h1 className="text-3xl font-extrabold text-ink">Activity Group Chats</h1>
+        <p className="text-sm text-ink-3 mt-1">
           Authorized communication channels for approved participants to coordinate meeting times, routes, and public landmarks.
         </p>
       </div>
 
       {/* Main Messenger Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-12 rounded-3xl border border-slate-200/90 bg-white shadow-soft overflow-hidden min-h-[620px] max-h-[750px]">
+      <div className="grid grid-cols-1 md:grid-cols-12 rounded-3xl border border-line/90 bg-surface shadow-soft overflow-hidden min-h-[620px] max-h-[750px]">
         {/* Left Sidebar: Conversations List */}
-        <div className="md:col-span-4 border-r border-slate-200/80 flex flex-col bg-slate-50/50">
-          <div className="p-4 border-b border-slate-200/80 bg-white flex items-center justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+        <div className="md:col-span-4 border-r border-line/80 flex flex-col bg-surface-2/50">
+          <div className="p-4 border-b border-line/80 bg-surface flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-ink-2">
               Active Outings ({conversations?.length || 0})
             </h2>
           </div>
 
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+          <div className="flex-1 overflow-y-auto divide-y divide-line">
             {isConvLoading ? (
               <div className="p-8 text-center">
                 <Loader2 className="mx-auto h-6 w-6 text-[#0095F6] animate-spin" />
               </div>
             ) : !conversations || conversations.length === 0 ? (
               <div className="p-8 text-center space-y-2">
-                <div className="h-12 w-12 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
+                <div className="h-12 w-12 mx-auto rounded-2xl bg-surface-3 flex items-center justify-center text-ink-4">
                   <MessageSquare className="h-6 w-6" />
                 </div>
-                <p className="text-xs font-bold text-slate-700">No Active Chats</p>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs font-bold text-ink-2">No Active Chats</p>
+                <p className="text-[11px] text-ink-4 leading-relaxed">
                   Join an activity or host one to unlock authorized group messaging.
                 </p>
                 <Link
@@ -207,25 +207,25 @@ export const MessagesPage: React.FC = () => {
                     }}
                     className={`w-full text-left p-4 transition flex flex-col gap-1 ${
                       isSelected
-                        ? 'bg-white border-l-4 border-[#0095F6] shadow-sm'
-                        : 'hover:bg-slate-100/70'
+                        ? 'bg-surface border-l-4 border-[#0095F6] shadow-sm'
+                        : 'hover:bg-surface-3/70'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold text-slate-900 truncate max-w-[180px]">
+                      <p className="text-xs font-bold text-ink truncate max-w-[180px]">
                         {c.title}
                       </p>
-                      <span className="text-[10px] text-slate-400 font-medium">
+                      <span className="text-[10px] text-ink-4 font-medium">
                         {c.member_count} members
                       </span>
                     </div>
                     {c.last_message ? (
-                      <p className="text-[11px] text-slate-500 truncate">
-                        <strong className="text-slate-700">{c.last_message.sender_name}:</strong>{' '}
+                      <p className="text-[11px] text-ink-3 truncate">
+                        <strong className="text-ink-2">{c.last_message.sender_name}:</strong>{' '}
                         {c.last_message.content}
                       </p>
                     ) : (
-                      <p className="text-[11px] text-slate-400 italic">No messages yet</p>
+                      <p className="text-[11px] text-ink-4 italic">No messages yet</p>
                     )}
                   </button>
                 );
@@ -235,21 +235,21 @@ export const MessagesPage: React.FC = () => {
         </div>
 
         {/* Right Main Area: Chat Window / Empty State */}
-        <div className="md:col-span-8 flex flex-col justify-between bg-white">
+        <div className="md:col-span-8 flex flex-col justify-between bg-surface">
           {selectedConv ? (
             <>
               {/* Chat Header */}
-              <div className="p-4 border-b border-slate-100 bg-white flex items-center justify-between">
+              <div className="p-4 border-b border-line bg-surface flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">{selectedConv.title}</h3>
-                  <p className="text-[11px] text-slate-500">
+                  <h3 className="text-sm font-bold text-ink">{selectedConv.title}</h3>
+                  <p className="text-[11px] text-ink-3">
                     {selectedConv.member_count} confirmed companions in this chat
                   </p>
                 </div>
                 {selectedConv.activity_id && (
                   <Link
                     to={`/activities/${selectedConv.activity_id}`}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50 transition"
+                    className="inline-flex items-center gap-1 rounded-xl border border-line px-3 py-1.5 text-[11px] font-bold text-ink-2 hover:bg-surface-2 transition"
                   >
                     <span>View Activity</span>
                     <ExternalLink className="h-3 w-3" />
@@ -258,14 +258,14 @@ export const MessagesPage: React.FC = () => {
               </div>
 
               {/* Messages Scroll Area */}
-              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-slate-50/30">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-surface-2/30">
                 {isMessagesLoading ? (
                   <div className="flex justify-center py-12">
                     <Loader2 className="h-6 w-6 text-[#0095F6] animate-spin" />
                   </div>
                 ) : !messages || messages.length === 0 ? (
                   <div className="py-16 text-center space-y-2">
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-ink-3">
                       No messages yet. Send a greeting to start coordinating!
                     </p>
                   </div>
@@ -277,7 +277,7 @@ export const MessagesPage: React.FC = () => {
                     if (isSystem) {
                       return (
                         <div key={m.id} className="flex justify-center my-2">
-                          <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-semibold text-slate-600">
+                          <span className="rounded-full bg-surface-3 px-3 py-1 text-[10px] font-semibold text-ink-3">
                             {m.content}
                           </span>
                         </div>
@@ -298,7 +298,7 @@ export const MessagesPage: React.FC = () => {
                           className={`max-w-[75%] rounded-2xl px-4 py-2.5 shadow-sm text-xs leading-relaxed ${
                             isMe
                               ? 'bg-[#0095F6] text-white rounded-br-xs'
-                              : 'bg-white border border-slate-200 text-slate-900 rounded-bl-xs'
+                              : 'bg-surface border border-line text-ink rounded-bl-xs'
                           }`}
                         >
                           {!isMe && (
@@ -309,7 +309,7 @@ export const MessagesPage: React.FC = () => {
                           <p className="whitespace-pre-wrap">{m.content}</p>
                           <span
                             className={`text-[9px] mt-1 block text-right ${
-                              isMe ? 'text-[#EFEFEF]' : 'text-slate-400'
+                              isMe ? 'text-[#EFEFEF]' : 'text-ink-4'
                             }`}
                           >
                             {new Date(m.created_at).toLocaleTimeString(undefined, {
@@ -326,7 +326,7 @@ export const MessagesPage: React.FC = () => {
               </div>
 
               {/* Message Input Bar */}
-              <div className="p-4 border-t border-slate-100 bg-white space-y-2">
+              <div className="p-4 border-t border-line bg-surface space-y-2">
                 {sendError && (
                   <div className="rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-700 flex items-center gap-2">
                     <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
@@ -339,7 +339,7 @@ export const MessagesPage: React.FC = () => {
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder="Type a message to confirmed attendees (Enter to send)..."
-                    className="flex-1 rounded-2xl border border-slate-300 px-4 py-2.5 text-xs placeholder:text-slate-400 focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20 transition"
+                    className="flex-1 rounded-2xl border border-line-strong px-4 py-2.5 text-xs placeholder:text-ink-4 focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20 transition"
                   />
                   <button
                     type="submit"
@@ -358,20 +358,20 @@ export const MessagesPage: React.FC = () => {
           ) : (
             /* Empty State */
             <div className="flex-1 flex flex-col items-center justify-center text-center max-w-md mx-auto p-6 sm:p-10 space-y-4">
-              <div className="h-16 w-16 rounded-3xl bg-[#EFEFEF] text-[#0095F6] flex items-center justify-center shadow-inner">
+              <div className="h-16 w-16 rounded-3xl bg-surface-3 text-[#0095F6] flex items-center justify-center shadow-inner">
                 <Users className="h-8 w-8" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-lg font-extrabold text-slate-900">
+                <h3 className="text-lg font-extrabold text-ink">
                   Safe, Gated Group Discussions
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-ink-3 leading-relaxed">
                   To prevent spam and unwanted solicitations, MELO group chats are unlocked only for approved members of active meetups.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#0095F6]/20 bg-[#EFEFEF]/70 p-4 text-xs text-[#121212] text-left space-y-2">
-                <div className="flex items-center gap-2 font-bold text-[#121212]">
+              <div className="rounded-2xl border border-[#0095F6]/20 bg-surface-3/70 p-4 text-xs text-ink text-left space-y-2">
+                <div className="flex items-center gap-2 font-bold text-ink">
                   <ShieldCheck className="h-4 w-4 text-[#0095F6]" />
                   Community Chat Standards:
                 </div>

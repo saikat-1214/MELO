@@ -5,7 +5,7 @@ import { MeloLogo } from '@/shared/components/MeloLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-[#DBDBDB] bg-white mt-auto">
+    <footer className="border-t border-line bg-surface mt-auto">
       {/* Safety Commitment Ribbon */}
       <div className="bg-[#121212] text-white py-4 px-4">
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
           {/* Brand Info */}
           <div className="space-y-4 md:col-span-1">
             <MeloLogo size="md" />
-            <p className="text-xs text-[#525252] leading-relaxed">
+            <p className="text-xs text-ink-3 leading-relaxed">
               Bringing people together through shared interests, activities, and meaningful experiences.
             </p>
             <p className="text-[11px] font-bold text-[#0095F6]">
@@ -38,10 +38,10 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Explore */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#262626] mb-4">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink mb-4">
               Explore
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#525252]">
+            <ul className="space-y-2.5 text-xs text-ink-3">
               <li>
                 <Link to="/explore" className="hover:text-[#0095F6] transition">
                   Explore Activities
@@ -67,10 +67,10 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: MELO Community */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#262626] mb-4">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink mb-4">
               Community
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#525252]">
+            <ul className="space-y-2.5 text-xs text-ink-3">
               <li>
                 <Link to="/safety" className="hover:text-[#0095F6] transition">
                   Safety Charter &amp; Guidelines
@@ -96,27 +96,27 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Legal & Standards */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#262626] mb-4">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink mb-4">
               Safety &amp; Privacy
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#525252]">
+            <ul className="space-y-2.5 text-xs text-ink-3">
               <li>
-                <span className="text-[#737373]">Privacy Shield Standard</span>
+                <span className="text-ink-3">Privacy Shield Standard</span>
               </li>
               <li>
-                <span className="text-[#737373]">Platonic Community Code</span>
+                <span className="text-ink-3">Platonic Community Code</span>
               </li>
               <li>
-                <span className="text-[#737373]">Terms of Experience</span>
+                <span className="text-ink-3">Terms of Experience</span>
               </li>
               <li>
-                <span className="text-[#737373]">Verified Landmark Policy</span>
+                <span className="text-ink-3">Verified Landmark Policy</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#DBDBDB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#737373]">
+        <div className="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-3">
           <p>© {new Date().getFullYear()} MELO. All rights reserved. Built for authentic human connections.</p>
           <div className="flex items-center gap-1 text-[11px]">
             <span>Crafted for real-world friendships</span>

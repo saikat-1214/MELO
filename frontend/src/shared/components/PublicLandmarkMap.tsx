@@ -30,13 +30,13 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
   };
 
   return (
-    <div className="relative rounded-3xl border border-slate-200/90 bg-slate-900 text-white shadow-soft overflow-hidden min-h-[480px]">
+    <div className="relative rounded-3xl border border-line/90 bg-slate-900 text-white shadow-soft overflow-hidden min-h-[480px]">
       {/* Map Header with Safety Guarantee */}
       <div className="absolute top-4 left-4 right-4 z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-950/80 backdrop-blur-md p-3.5 rounded-2xl border border-white/10">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-[#B2DFFC]" />
           <span className="text-xs font-bold text-white">Public Landmarks Only</span>
-          <span className="text-slate-400 text-xs">•</span>
+          <span className="text-ink-4 text-xs">•</span>
           <span className="text-[11px] text-slate-300">
             {activities.length} outings plotted on public transit &amp; cultural hubs
           </span>
@@ -111,13 +111,13 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
                 <span className="rounded-xl bg-white/10 px-2.5 py-0.5 text-xs font-bold text-[#B2DFFC]">
                   {selectedActivity.category.icon} {selectedActivity.category.name}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">
+                <span className="text-xs text-ink-4 font-medium">
                   {selectedActivity.spots_left} spots left
                 </span>
               </div>
               <button
                 onClick={() => setSelectedActivity(null)}
-                className="text-slate-400 hover:text-white p-1"
+                className="text-ink-4 hover:text-white p-1"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -134,7 +134,7 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
             </div>
 
             <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-ink-4">
                 Organized by {selectedActivity.host.display_name}
               </span>
               <Link

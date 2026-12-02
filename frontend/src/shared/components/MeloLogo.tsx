@@ -58,7 +58,7 @@ export const MeloLogo: React.FC<MeloLogoProps> = ({
         <div className="flex items-center gap-1.5 leading-none">
           <span
             className={`font-extrabold tracking-tight font-sans ${textSizes[size]} ${
-              inverted ? 'text-white' : 'text-[#262626]'
+              inverted ? 'text-white' : 'text-ink'
             }`}
           >
             MEL<span className="relative text-transparent bg-clip-text bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)]">
@@ -68,7 +68,7 @@ export const MeloLogo: React.FC<MeloLogoProps> = ({
               </span>
             </span>
           </span>
-          <span className="hidden sm:inline-block rounded-md bg-[#EFEFEF] px-1.5 py-0.5 text-[9px] font-bold text-[#0095F6] uppercase tracking-wider border border-[#0095F6]/20">
+          <span className="hidden sm:inline-block rounded-md bg-surface-3 px-1.5 py-0.5 text-[9px] font-bold text-[#0095F6] uppercase tracking-wider border border-[#0095F6]/20">
             Community
           </span>
         </div>
@@ -76,7 +76,7 @@ export const MeloLogo: React.FC<MeloLogoProps> = ({
         {showTagline && (
           <span
             className={`hidden sm:block text-[10px] font-semibold tracking-wider uppercase mt-0.5 ${
-              inverted ? 'text-slate-300' : 'text-[#737373]'
+              inverted ? 'text-slate-300' : 'text-ink-3'
             }`}
           >
             Discover • Connect • Experience

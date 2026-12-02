@@ -24,6 +24,8 @@ import {
   UserCheck,
   Route,
 } from 'lucide-react';
+import { AvatarRing } from '@/shared/components/AvatarRing';
+import { categoryCover } from '@/shared/utils/categoryCover';
 
 interface ParsedItineraryStop {
   step: number;
@@ -171,7 +173,7 @@ export const ActivityDetailPage: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center py-24 space-y-4">
         <Loader2 className="h-8 w-8 text-[#0095F6] animate-spin" />
-        <p className="text-sm text-slate-500 font-medium">Loading activity details...</p>
+        <p className="text-sm text-ink-3 font-medium">Loading activity details...</p>
       </div>
     );
   }
@@ -182,8 +184,8 @@ export const ActivityDetailPage: React.FC = () => {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
           <AlertCircle className="h-7 w-7" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900">Activity Not Found</h2>
-        <p className="text-xs text-slate-500">{getErrorMessage(error)}</p>
+        <h2 className="text-xl font-bold text-ink">Activity Not Found</h2>
+        <p className="text-xs text-ink-3">{getErrorMessage(error)}</p>
         <Link
           to="/"
           className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-slate-800 transition"
@@ -218,7 +220,7 @@ export const ActivityDetailPage: React.FC = () => {
       <div>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+          className="inline-flex items-center gap-2 text-xs font-bold text-ink-3 hover:text-ink-2 transition"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Outings
@@ -227,7 +229,7 @@ export const ActivityDetailPage: React.FC = () => {
 
       {/* Notifications */}
       {actionSuccess && (
-        <div className="rounded-2xl bg-[#EFEFEF] border border-[#0095F6]/30 p-4 text-xs font-semibold text-[#121212] flex items-center justify-between">
+        <div className="rounded-2xl bg-surface-3 border border-[#0095F6]/30 p-4 text-xs font-semibold text-ink flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-[#0095F6] shrink-0" />
             <span>{actionSuccess}</span>
@@ -251,16 +253,23 @@ export const ActivityDetailPage: React.FC = () => {
       )}
 
       {/* Main Activity Header Card */}
-      <div className="rounded-3xl border border-[#DBDBDB] bg-white p-6 sm:p-10 shadow-soft space-y-6">
+      <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-soft">
+        <div className={`relative h-28 sm:h-36 ${categoryCover(activity.category.slug)}`}>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(255,255,255,0.35),transparent_50%)]" />
+          <span className="absolute bottom-3 right-5 select-none text-3xl sm:text-5xl font-black tracking-tight text-white/30">
+            {activity.category.name}
+          </span>
+        </div>
+        <div className="p-6 sm:p-10 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
+            <span className="rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
               {activity.category.icon} {activity.category.name}
             </span>
             <span
               className={`rounded-xl px-3 py-1 text-xs font-bold ${
                 activity.status === 'PUBLISHED'
-                  ? 'bg-[#EFEFEF] text-[#0095F6] border border-[#0095F6]/30'
+                  ? 'bg-surface-3 text-[#0095F6] border border-[#0095F6]/30'
                   : activity.status === 'FULL'
                   ? 'bg-amber-50 text-amber-700 border border-amber-200'
                   : 'bg-rose-50 text-rose-700 border border-rose-200'
@@ -271,7 +280,7 @@ export const ActivityDetailPage: React.FC = () => {
           </div>
 
           {/* City Badge */}
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-ink-3">
             <MapPin className="h-4 w-4 text-[#0095F6]" />
             <span>{activity.city}</span>
           </div>
@@ -283,27 +292,27 @@ export const ActivityDetailPage: React.FC = () => {
           return (
             <div className="space-y-4">
               <div className="space-y-3">
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-ink leading-tight">
                   {activity.title}
                 </h1>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">
+                <p className="text-sm sm:text-base text-ink-3 leading-relaxed whitespace-pre-line">
                   {cleanDescription}
                 </p>
               </div>
 
               {/* Multi-Stop Itinerary Timeline */}
               {stops.length > 0 && (
-                <div className="rounded-2xl border border-[#0095F6]/20 bg-[#FAFAFA] p-5 shadow-xs space-y-4">
+                <div className="rounded-2xl border border-[#0095F6]/20 bg-surface-2 p-5 shadow-xs space-y-4">
                   <div className="flex items-center justify-between border-b border-[#0095F6]/15 pb-3">
                     <div className="flex items-center gap-2">
                       <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0095F6] text-white shadow-xs">
                         <Route className="h-4 w-4" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900">
+                        <h3 className="text-sm font-bold text-ink">
                           Planned Outing Itinerary ({stops.length} Stops)
                         </h3>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-ink-3">
                           Route planned by host with estimated arrival times
                         </p>
                       </div>
@@ -316,21 +325,21 @@ export const ActivityDetailPage: React.FC = () => {
                         <span className="absolute -left-6 flex h-5 w-5 items-center justify-center rounded-full bg-[#0095F6] text-white text-[10px] font-bold ring-4 ring-white shadow-xs">
                           {stop.step}
                         </span>
-                        <div className="flex-1 bg-white/80 rounded-xl border border-slate-100 p-3 shadow-2xs space-y-1">
+                        <div className="flex-1 bg-surface/80 rounded-xl border border-line p-3 shadow-2xs space-y-1">
                           <div className="flex items-center justify-between flex-wrap gap-1">
-                            <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                            <span className="text-xs font-bold text-ink flex items-center gap-1.5">
                               <MapPin className="h-3.5 w-3.5 text-[#0095F6] shrink-0" />
                               {stop.name}
                             </span>
                             {stop.time && (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-[#EFEFEF] px-2 py-0.5 text-[10px] font-bold text-[#0095F6]">
+                              <span className="inline-flex items-center gap-1 rounded-md bg-surface-3 px-2 py-0.5 text-[10px] font-bold text-[#0095F6]">
                                 <Clock className="h-3 w-3" />
                                 {stop.time}
                               </span>
                             )}
                           </div>
                           {stop.note && (
-                            <p className="text-xs text-slate-600 leading-relaxed">
+                            <p className="text-xs text-ink-3 leading-relaxed">
                               {stop.note}
                             </p>
                           )}
@@ -345,16 +354,16 @@ export const ActivityDetailPage: React.FC = () => {
         })()}
 
         {/* Public Landmark Safety Banner */}
-        <div className="rounded-2xl bg-[#EFEFEF]/70 border border-[#0095F6]/30 p-4 flex items-start gap-3.5">
+        <div className="rounded-2xl bg-surface-3/70 border border-[#0095F6]/30 p-4 flex items-start gap-3.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0095F6] text-white shadow-sm">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div className="space-y-1">
-            <p className="text-xs font-bold text-[#121212] flex items-center gap-1.5">
+            <p className="text-xs font-bold text-ink flex items-center gap-1.5">
               <span>Verified Public Meeting Landmark:</span>
               <span className="underline decoration-[#0095F6]/40">{activity.location_landmark}</span>
             </p>
-            <p className="text-[11px] text-[#525252] leading-relaxed">
+            <p className="text-[11px] text-ink-3 leading-relaxed">
               For mutual safety, all MELO meetups are anchored at public landmarks. Never agree to meet at private residences or secluded locations.
             </p>
           </div>
@@ -362,33 +371,33 @@ export const ActivityDetailPage: React.FC = () => {
 
         {/* Schedule & Capacity Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
-          <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <div className="rounded-2xl border border-line bg-surface-2/80 p-4 space-y-1">
+            <div className="flex items-center gap-2 text-xs font-semibold text-ink-3">
               <Calendar className="h-4 w-4 text-[#0095F6]" />
               <span>Date</span>
             </div>
-            <p className="text-sm font-bold text-slate-900">{schedule.dateFormatted}</p>
+            <p className="text-sm font-bold text-ink">{schedule.dateFormatted}</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <div className="rounded-2xl border border-line bg-surface-2/80 p-4 space-y-1">
+            <div className="flex items-center gap-2 text-xs font-semibold text-ink-3">
               <Clock className="h-4 w-4 text-[#0095F6]" />
               <span>Time</span>
             </div>
-            <p className="text-sm font-bold text-slate-900">{schedule.timeRange}</p>
+            <p className="text-sm font-bold text-ink">{schedule.timeRange}</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4 space-y-1 sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <div className="rounded-2xl border border-line bg-surface-2/80 p-4 space-y-1 sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center justify-between text-xs font-semibold text-ink-3">
               <span className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#0095F6]" />
                 <span>Group Size</span>
               </span>
-              <span className="font-bold text-slate-700">
+              <span className="font-bold text-ink-2">
                 {activity.participant_count} / {activity.max_participants} Confirmed
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 mt-2">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-surface-3 mt-2">
               <div
                 className="h-full bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] transition-all duration-300"
                 style={{
@@ -399,24 +408,25 @@ export const ActivityDetailPage: React.FC = () => {
           </div>
         </div>
       </div>
+      </div>
 
       {/* Grid Layout: Participants & Host vs Rules & Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column (2 Cols): Attendees and Guidelines */}
         <div className="lg:col-span-2 space-y-8">
           {/* Confirmed Roster */}
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-soft space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="rounded-3xl border border-line/90 bg-surface p-6 sm:p-8 shadow-soft space-y-6">
+            <div className="flex items-center justify-between border-b border-line pb-4">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-ink flex items-center gap-2">
                   <UserCheck className="h-5 w-5 text-[#0095F6]" />
                   Confirmed Participants ({activity.participants.length})
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-ink-3 mt-0.5">
                   Companions attending this outing
                 </p>
               </div>
-              <span className="rounded-full bg-[#EFEFEF] px-3 py-1 text-xs font-bold text-[#0095F6]">
+              <span className="rounded-full bg-surface-3 px-3 py-1 text-xs font-bold text-[#0095F6]">
                 {activity.spots_left} spot{activity.spots_left === 1 ? '' : 's'} remaining
               </span>
             </div>
@@ -425,25 +435,27 @@ export const ActivityDetailPage: React.FC = () => {
               {activity.participants.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 transition hover:bg-slate-50"
+                  className="flex items-center gap-3 rounded-2xl border border-line bg-surface-2/70 p-3.5 transition hover:bg-surface-2"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0095F6] text-sm font-black text-white shadow-sm">
+                  <AvatarRing>
+<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0095F6] text-sm font-black text-white">
                     {p.avatar_url ? (
-                      <img src={p.avatar_url} alt={p.display_name} className="h-full w-full rounded-xl object-cover" />
+                      <img src={p.avatar_url} alt={p.display_name} className="h-full w-full rounded-full object-cover" />
                     ) : (
                       p.display_name.charAt(0).toUpperCase()
                     )}
                   </div>
+</AvatarRing>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-xs font-bold text-slate-900 truncate">{p.display_name}</p>
+                      <p className="text-xs font-bold text-ink truncate">{p.display_name}</p>
                       {p.role === 'HOST' && (
-                        <span className="rounded-md bg-[#EFEFEF] px-1.5 py-0.5 text-[10px] font-bold text-[#0095F6]">
+                        <span className="rounded-md bg-surface-3 px-1.5 py-0.5 text-[10px] font-bold text-[#0095F6]">
                           Host
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400 truncate">
+                    <p className="text-[11px] text-ink-4 truncate">
                       {p.general_location || 'Community Member'}
                     </p>
                   </div>
@@ -453,9 +465,9 @@ export const ActivityDetailPage: React.FC = () => {
           </div>
 
           {/* Guidelines & Rules */}
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-soft space-y-4">
-            <h3 className="text-lg font-bold text-slate-900">Outing Guidelines &amp; Expectations</h3>
-            <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+          <div className="rounded-3xl border border-line/90 bg-surface p-6 sm:p-8 shadow-soft space-y-4">
+            <h3 className="text-lg font-bold text-ink">Outing Guidelines &amp; Expectations</h3>
+            <p className="text-xs text-ink-3 leading-relaxed whitespace-pre-line">
               {activity.rules ||
                 '1. Arrive on time at the designated public landmark.\n2. Respect all attendees — MELO is strictly for platonic friendship and shared experiences.\n3. Keep group communication transparent.'}
             </p>
@@ -465,45 +477,47 @@ export const ActivityDetailPage: React.FC = () => {
         {/* Right Column (1 Col): Host Profile & Action Center */}
         <div className="space-y-6">
           {/* Organizer Card */}
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-soft space-y-4">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="rounded-3xl border border-line/90 bg-surface p-6 shadow-soft space-y-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-4">
               Activity Organizer
             </span>
 
             <div className="flex items-center gap-3.5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] text-lg font-black text-white shadow-md">
+              <AvatarRing>
+<div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0095F6] text-lg font-black text-white">
                 {activity.host.avatar_url ? (
                   <img
                     src={activity.host.avatar_url}
                     alt={activity.host.display_name}
-                    className="h-full w-full rounded-2xl object-cover"
+                    className="h-full w-full rounded-full object-cover"
                   />
                 ) : (
                   activity.host.display_name.charAt(0).toUpperCase()
                 )}
               </div>
+</AvatarRing>
               <div>
-                <p className="text-sm font-bold text-slate-900">{activity.host.display_name}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm font-bold text-ink">{activity.host.display_name}</p>
+                <p className="text-xs text-ink-3">
                   {activity.host.general_location}
                   {activity.host.age ? ` • ${activity.host.age} yrs` : ''}
                 </p>
-                <span className="inline-block mt-1 rounded-md bg-[#EFEFEF] px-2 py-0.5 text-[10px] font-bold text-[#0095F6]">
+                <span className="inline-block mt-1 rounded-md bg-surface-3 px-2 py-0.5 text-[10px] font-bold text-[#0095F6]">
                   Verified Host
                 </span>
               </div>
             </div>
 
             {activity.host.bio && (
-              <p className="text-xs text-slate-600 italic border-t border-slate-100 pt-3">
+              <p className="text-xs text-ink-3 italic border-t border-line pt-3">
                 "{activity.host.bio}"
               </p>
             )}
           </div>
 
           {/* Viewer Interactive Action Box */}
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-soft space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <div className="rounded-3xl border border-line/90 bg-surface p-6 shadow-soft space-y-4">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-4">
               Your Participation Status
             </h4>
 
@@ -546,12 +560,12 @@ export const ActivityDetailPage: React.FC = () => {
               </div>
             ) : activity.viewer_status === 'MEMBER' ? (
               <div className="space-y-3">
-                <div className="rounded-2xl bg-[#EFEFEF] border border-[#0095F6]/30 p-4 space-y-1 text-[#121212]">
+                <div className="rounded-2xl bg-surface-3 border border-[#0095F6]/30 p-4 space-y-1 text-ink">
                   <p className="text-xs font-bold flex items-center gap-1.5 text-[#0095F6]">
                     <CheckCircle2 className="h-4 w-4 text-[#0095F6]" />
                     Confirmed Companion
                   </p>
-                  <p className="text-[11px] text-[#525252]">
+                  <p className="text-[11px] text-ink-3">
                     You are attending this activity. Meet at the designated landmark on time!
                   </p>
                 </div>
@@ -563,9 +577,9 @@ export const ActivityDetailPage: React.FC = () => {
                     }
                   }}
                   disabled={leaveMutation.isPending}
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+                  className="w-full flex items-center justify-center gap-2 rounded-2xl border border-line-strong bg-surface px-4 py-2.5 text-xs font-bold text-ink-2 hover:bg-surface-2 transition"
                 >
-                  <LogOut className="h-4 w-4 text-slate-500" />
+                  <LogOut className="h-4 w-4 text-ink-3" />
                   Leave Outing
                 </button>
               </div>
@@ -592,18 +606,18 @@ export const ActivityDetailPage: React.FC = () => {
                 ) : (
                   <button
                     disabled
-                    className="w-full rounded-2xl bg-slate-100 px-5 py-3 text-xs font-bold text-slate-400 cursor-not-allowed"
+                    className="w-full rounded-2xl bg-surface-3 px-5 py-3 text-xs font-bold text-ink-4 cursor-not-allowed"
                   >
                     Outing is Full
                   </button>
                 )}
-                <p className="text-[11px] text-slate-400 text-center">
+                <p className="text-[11px] text-ink-4 text-center">
                   The host will review your profile and greeting note before approving.
                 </p>
               </div>
             ) : (
               <div className="space-y-3 text-center">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-3">
                   Sign in or create a profile to request participation in this outing.
                 </p>
                 <Link
@@ -620,7 +634,7 @@ export const ActivityDetailPage: React.FC = () => {
           <div className="text-center pt-2">
             <button
               onClick={() => setIsReportOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 hover:text-rose-600 transition"
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-4 hover:text-rose-600 transition"
             >
               <ShieldAlert className="h-3.5 w-3.5" />
               <span>Report safety violation or dating attempt</span>
@@ -632,18 +646,18 @@ export const ActivityDetailPage: React.FC = () => {
       {/* Join Request Modal */}
       {isJoinModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-bold text-slate-900">Request to Join Outing</h3>
+          <div className="w-full max-w-md rounded-3xl bg-surface p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <h3 className="text-base font-bold text-ink">Request to Join Outing</h3>
               <button
                 onClick={() => setIsJoinModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 text-lg font-bold"
+                className="text-ink-4 hover:text-ink-3 text-lg font-bold"
               >
                 &times;
               </button>
             </div>
 
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-3">
               Send a polite note introducing yourself to <strong>{activity.host.display_name}</strong>. Explain why you'd like to participate!
             </p>
 
@@ -652,14 +666,14 @@ export const ActivityDetailPage: React.FC = () => {
               value={joinNote}
               onChange={(e) => setJoinNote(e.target.value)}
               placeholder="e.g. Hi! I love football and play regularly. Would love to join the 5-a-side friendly!"
-              className="w-full rounded-2xl border border-slate-300 p-3 text-xs placeholder:text-slate-400 focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
+              className="w-full rounded-2xl border border-line-strong p-3 text-xs placeholder:text-ink-4 focus:border-[#0095F6] focus:outline-none focus:ring-2 focus:ring-[#0095F6]/20"
             />
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setIsJoinModalOpen(false)}
-                className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
+                className="rounded-xl px-4 py-2 text-xs font-semibold text-ink-3 hover:bg-surface-3 transition"
               >
                 Cancel
               </button>
@@ -680,17 +694,17 @@ export const ActivityDetailPage: React.FC = () => {
       {/* Host Review Join Requests Modal */}
       {isRequestsModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-white shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-slate-100 p-6">
+          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-surface shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-line p-6">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">Join Requests for this Outing</h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h3 className="text-lg font-bold text-ink">Join Requests for this Outing</h3>
+                <p className="text-xs text-ink-3 mt-0.5">
                   Approve compatible companions to admit them into the attendee list
                 </p>
               </div>
               <button
                 onClick={() => setIsRequestsModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 text-xl font-bold"
+                className="text-ink-4 hover:text-ink-3 text-xl font-bold"
               >
                 &times;
               </button>
@@ -698,14 +712,14 @@ export const ActivityDetailPage: React.FC = () => {
 
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               {!requests || requests.length === 0 ? (
-                <div className="py-12 text-center text-slate-400 text-xs">
+                <div className="py-12 text-center text-ink-4 text-xs">
                   No join requests received yet.
                 </div>
               ) : (
                 requests.map((req) => (
                   <div
                     key={req.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"
+                    className="rounded-2xl border border-line bg-surface-2/50 p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
@@ -713,11 +727,11 @@ export const ActivityDetailPage: React.FC = () => {
                           {req.requester.display_name.charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-slate-900">
+                          <p className="text-xs font-bold text-ink">
                             {req.requester.display_name}{' '}
                             {req.requester.age ? `• ${req.requester.age} yrs` : ''}
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-ink-3">
                             {req.requester.general_location}
                           </p>
                         </div>
@@ -728,7 +742,7 @@ export const ActivityDetailPage: React.FC = () => {
                           req.status === 'PENDING'
                             ? 'bg-amber-100 text-amber-800'
                             : req.status === 'ACCEPTED'
-                            ? 'bg-[#EFEFEF] text-[#0095F6]'
+                            ? 'bg-surface-3 text-[#0095F6]'
                             : 'bg-rose-100 text-rose-800'
                         }`}
                       >
@@ -737,8 +751,8 @@ export const ActivityDetailPage: React.FC = () => {
                     </div>
 
                     {req.note && (
-                      <div className="rounded-xl bg-white border border-slate-100 p-2.5 text-xs text-slate-700">
-                        <span className="font-semibold text-slate-900">Note: </span>"{req.note}"
+                      <div className="rounded-xl bg-surface border border-line p-2.5 text-xs text-ink-2">
+                        <span className="font-semibold text-ink">Note: </span>"{req.note}"
                       </div>
                     )}
 
@@ -747,7 +761,7 @@ export const ActivityDetailPage: React.FC = () => {
                         {req.requester.interests.map((interest, idx) => (
                           <span
                             key={idx}
-                            className="rounded-md bg-slate-200/80 px-2 py-0.5 text-[10px] font-medium text-slate-700"
+                            className="rounded-md bg-surface-3/80 px-2 py-0.5 text-[10px] font-medium text-ink-2"
                           >
                             {interest}
                           </span>
@@ -756,7 +770,7 @@ export const ActivityDetailPage: React.FC = () => {
                     )}
 
                     {req.status === 'PENDING' && (
-                      <div className="flex items-center justify-end gap-2 pt-1 border-t border-slate-200/60">
+                      <div className="flex items-center justify-end gap-2 pt-1 border-t border-line/60">
                         <button
                           onClick={() =>
                             decisionMutation.mutate({
@@ -765,7 +779,7 @@ export const ActivityDetailPage: React.FC = () => {
                             })
                           }
                           disabled={decisionMutation.isPending}
-                          className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 transition"
+                          className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-surface px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 transition"
                         >
                           <XCircle className="h-3.5 w-3.5" />
                           Decline

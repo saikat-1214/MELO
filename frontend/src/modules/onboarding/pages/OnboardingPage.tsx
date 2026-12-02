@@ -355,7 +355,7 @@ export const OnboardingPage: React.FC = () => {
     <div className="max-w-2xl mx-auto py-6">
       {/* Step Indicator Header */}
       <div className="mb-8">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+        <div className="flex items-center justify-between text-xs font-semibold text-ink-3 mb-2">
           <span>Step {step} of 4</span>
           <span>
             {step === 1 && 'Basic Identity & Age'}
@@ -364,7 +364,7 @@ export const OnboardingPage: React.FC = () => {
             {step === 4 && 'Availability Schedule'}
           </span>
         </div>
-        <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+        <div className="h-2 w-full rounded-full bg-surface-3 overflow-hidden">
           <div
             className="h-full bg-brand-600 transition-all duration-300"
             style={{ width: `${(step / 4) * 100}%` }}
@@ -372,7 +372,7 @@ export const OnboardingPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm space-y-6">
         {errorMsg && (
           <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 flex items-start gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -383,18 +383,18 @@ export const OnboardingPage: React.FC = () => {
         {/* STEP 1: Basic Identity & Age Verification */}
         {step === 1 && (
           <div className="space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <div className="border-b border-line pb-3">
+              <h2 className="text-xl font-bold text-ink flex items-center gap-2">
                 <User className="h-5 w-5 text-brand-600" />
                 Who are you?
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-ink-3 mt-1">
                 Enter your public display name and verify age eligibility.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 Display Name *
               </label>
               <input
@@ -403,12 +403,12 @@ export const OnboardingPage: React.FC = () => {
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder="e.g. Aritra Sengupta"
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 About Yourself (Bio)
               </label>
               <textarea
@@ -416,20 +416,20 @@ export const OnboardingPage: React.FC = () => {
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Share your hobbies, what you enjoy doing on weekends, and what experiences you look forward to..."
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-ink-2 mb-1">
                   Date of Birth * (Must be 18+)
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <select
                     value={birthDay}
                     onChange={(e) => handleDateChange('day', e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-medium text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-xl border border-line-strong bg-surface px-2 py-2 text-xs font-medium text-ink-2 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   >
                     <option value="">Day</option>
                     {daysList.map((d) => (
@@ -442,7 +442,7 @@ export const OnboardingPage: React.FC = () => {
                   <select
                     value={birthMonth}
                     onChange={(e) => handleDateChange('month', e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-medium text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-xl border border-line-strong bg-surface px-2 py-2 text-xs font-medium text-ink-2 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   >
                     <option value="">Month</option>
                     {MONTHS.map((m) => (
@@ -455,7 +455,7 @@ export const OnboardingPage: React.FC = () => {
                   <select
                     value={birthYear}
                     onChange={(e) => handleDateChange('year', e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-medium text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-xl border border-line-strong bg-surface px-2 py-2 text-xs font-medium text-ink-2 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   >
                     <option value="">Year</option>
                     {YEARS.map((y) => (
@@ -481,13 +481,13 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-ink-2 mb-1">
                   Gender Identity
                 </label>
                 <select
                   value={gender}
                   onChange={(e) => setGender(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                 >
                   <option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
                   <option value="MALE">Male</option>
@@ -503,12 +503,12 @@ export const OnboardingPage: React.FC = () => {
         {/* STEP 2: Location Privacy & Language */}
         {step === 2 && (
           <div className="space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <div className="border-b border-line pb-3">
+              <h2 className="text-xl font-bold text-ink flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-brand-600" />
                 General Location &amp; Languages
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-ink-3 mt-1">
                 Where are you based, and which languages do you speak?
               </p>
             </div>
@@ -527,7 +527,7 @@ export const OnboardingPage: React.FC = () => {
             />
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-ink-2 mb-1">
                 Languages Spoken
               </label>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -547,7 +547,7 @@ export const OnboardingPage: React.FC = () => {
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                         isSelected
                           ? 'bg-[#0095F6] text-white shadow-sm'
-                          : 'bg-slate-100 text-slate-700 hover:bg-[#EFEFEF] hover:text-[#0095F6]'
+                          : 'bg-surface-3 text-ink-2 hover:bg-surface-3 hover:text-[#0095F6]'
                       }`}
                     >
                       {lang}
@@ -562,21 +562,21 @@ export const OnboardingPage: React.FC = () => {
         {/* STEP 3: Interest Graph & Social Vibes */}
         {step === 3 && (
           <div className="space-y-5">
-            <div className="border-b border-slate-100 pb-3 flex items-start justify-between">
+            <div className="border-b border-line pb-3 flex items-start justify-between">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <h2 className="text-xl font-bold text-ink flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-brand-600" />
                   Select Your Interests
                 </h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-3 mt-1">
                   Choose the activities and social vibes you love to connect with like-minded companions.
                 </p>
               </div>
               <span
                 className={`text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 transition ${
                   Object.keys(selectedInterests).length > 0
-                    ? 'bg-[#EFEFEF] text-[#0095F6] font-bold border border-[#0095F6]/30'
-                    : 'bg-slate-100 text-slate-500'
+                    ? 'bg-surface-3 text-[#0095F6] font-bold border border-[#0095F6]/30'
+                    : 'bg-surface-3 text-ink-3'
                 }`}
               >
                 {Object.keys(selectedInterests).length > 0
@@ -590,7 +590,7 @@ export const OnboardingPage: React.FC = () => {
                 <Loader2 className="h-6 w-6 animate-spin text-[#0095F6]" />
               </div>
             ) : categorizedInterests.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
+              <div className="rounded-xl border border-dashed border-line p-6 text-center text-xs text-ink-3">
                 No system interests seeded yet. You can still continue to the next step.
               </div>
             ) : (
@@ -600,10 +600,10 @@ export const OnboardingPage: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <span className="text-base">{cat.icon}</span>
                       <div>
-                        <h3 className="text-xs font-bold text-slate-800 tracking-wide">
+                        <h3 className="text-xs font-bold text-ink-2 tracking-wide">
                           {cat.title}
                         </h3>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-[11px] text-ink-4">
                           {cat.description}
                         </p>
                       </div>
@@ -620,15 +620,15 @@ export const OnboardingPage: React.FC = () => {
                             onClick={() => toggleInterest(item.id)}
                             className={`w-full flex items-center justify-between rounded-xl border p-3 text-left transition ${
                               isSelected
-                                ? 'border-[#0095F6] bg-[#EFEFEF] shadow-sm ring-1 ring-[#0095F6]/30'
-                                : 'border-slate-200 bg-white hover:border-[#0095F6]/40 hover:bg-[#EFEFEF]/40'
+                                ? 'border-[#0095F6] bg-surface-3 shadow-sm ring-1 ring-[#0095F6]/30'
+                                : 'border-line bg-surface hover:border-[#0095F6]/40 hover:bg-surface-3/40'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <span className="text-lg shrink-0">{emoji}</span>
                               <span
                                 className={`text-xs font-medium truncate ${
-                                  isSelected ? 'text-[#121212] font-bold' : 'text-slate-800'
+                                  isSelected ? 'text-ink font-bold' : 'text-ink-2'
                                 }`}
                               >
                                 {item.name}
@@ -638,7 +638,7 @@ export const OnboardingPage: React.FC = () => {
                               {isSelected ? (
                                 <CheckCircle2 className="h-4 w-4 text-[#0095F6]" />
                               ) : (
-                                <div className="h-4 w-4 rounded-full border border-slate-300" />
+                                <div className="h-4 w-4 rounded-full border border-line-strong" />
                               )}
                             </div>
                           </button>
@@ -655,12 +655,12 @@ export const OnboardingPage: React.FC = () => {
         {/* STEP 4: Weekly Availability Matrix */}
         {step === 4 && (
           <div className="space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <div className="border-b border-line pb-3">
+              <h2 className="text-xl font-bold text-ink flex items-center gap-2">
                 <Calendar className="h-5 w-5 text-brand-600" />
                 When are you usually free?
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-ink-3 mt-1">
                 Select the days and time windows you are typically available for activities.
               </p>
             </div>
@@ -669,9 +669,9 @@ export const OnboardingPage: React.FC = () => {
               <table className="w-full text-xs text-center border-collapse">
                 <thead>
                   <tr>
-                    <th className="p-2 text-left font-semibold text-slate-600">Slot</th>
+                    <th className="p-2 text-left font-semibold text-ink-3">Slot</th>
                     {daysOfWeek.map((day, idx) => (
-                      <th key={idx} className="p-2 font-semibold text-slate-700">
+                      <th key={idx} className="p-2 font-semibold text-ink-2">
                         {day}
                       </th>
                     ))}
@@ -679,8 +679,8 @@ export const OnboardingPage: React.FC = () => {
                 </thead>
                 <tbody>
                   {timeSlots.map((slot) => (
-                    <tr key={slot} className="border-t border-slate-100">
-                      <td className="p-2 text-left font-medium text-slate-600 capitalize">
+                    <tr key={slot} className="border-t border-line">
+                      <td className="p-2 text-left font-medium text-ink-3 capitalize">
                         {slot.toLowerCase()}
                       </td>
                       {daysOfWeek.map((_, dayIdx) => {
@@ -695,7 +695,7 @@ export const OnboardingPage: React.FC = () => {
                               className={`h-7 w-7 rounded-lg border text-xs font-bold transition ${
                                 isChecked
                                   ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                                  : 'bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100'
+                                  : 'bg-surface-2 text-ink-4 border-line hover:bg-surface-3'
                               }`}
                             >
                               {isChecked ? '✓' : ''}
@@ -709,19 +709,19 @@ export const OnboardingPage: React.FC = () => {
               </table>
             </div>
 
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-ink-4">
               * The AI service uses this temporal matrix to rank weekend hikes, evening pandal hopping, and stadium matches that align with your free hours.
             </p>
           </div>
         )}
 
         {/* Navigation Buttons */}
-        <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+        <div className="flex items-center justify-between pt-4 border-t border-line">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => s - 1)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line-strong px-4 py-2 text-xs font-semibold text-ink-2 hover:bg-surface-2 transition"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
