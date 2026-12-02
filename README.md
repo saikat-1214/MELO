@@ -87,6 +87,9 @@ cd backend
 # Run database migrations
 alembic upgrade head
 
+# Seed activity categories and interests (required for onboarding and hosting)
+python -m scripts.seed_reference_data
+
 # Start backend server (runs on http://localhost:8000)
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ActivitySummary } from '@/shared/types/activity';
 import { MapPin, ShieldCheck, ArrowRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
 interface PublicLandmarkMapProps {
   activities: ActivitySummary[];
@@ -92,7 +93,7 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
                     : 'bg-[#240C33] text-slate-100 border-[#7137A8]/50 hover:bg-[#7137A8] hover:text-white hover:scale-105'
                 }`}
               >
-                <span className="text-sm">{act.category.icon}</span>
+                <CategoryIcon icon={act.category.icon} className="h-4 w-4 text-sm" />
                 <span className="text-[11px] font-bold max-w-[120px] truncate">
                   {act.location_landmark}
                 </span>
@@ -109,7 +110,7 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="rounded-xl bg-white/10 px-2.5 py-0.5 text-xs font-bold text-[#D4B5F5]">
-                  {selectedActivity.category.icon} {selectedActivity.category.name}
+                  <CategoryIcon icon={selectedActivity.category.icon} /> {selectedActivity.category.name}
                 </span>
                 <span className="text-xs text-slate-400 font-medium">
                   {selectedActivity.spots_left} spots left
