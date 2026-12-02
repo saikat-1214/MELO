@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    @apply bg-[#F7F7F2] text-[#26232B] antialiased;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    @apply bg-[#FAFAFA] text-[#262626] antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
 }
 
@@ -13,29 +13,29 @@
   .glass-card {
     background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(14px);
-    border: 1px solid rgba(232, 231, 226, 0.8);
+    border: 1px solid rgba(219, 219, 219, 0.8);
   }
   
   .glass-card-dark {
-    background: rgba(50, 16, 68, 0.85);
+    background: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(113, 55, 168, 0.3);
+    border: 1px solid rgba(0, 149, 246, 0.3);
   }
 
   .text-gradient-brand {
-    background: linear-gradient(135deg, #7137A8 0%, #9B51CA 50%, #FF9B32 100%);
+    background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-gradient-sunset {
-    background: linear-gradient(135deg, #FF9B32 0%, #F28B20 50%, #E6821F 100%);
+    background: linear-gradient(135deg, #FF3040 0%, #E0263A 50%, #C81E30 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-gradient-purple {
-    background: linear-gradient(135deg, #321044 0%, #7137A8 50%, #9B51CA 100%);
+    background: linear-gradient(135deg, #121212 0%, #0095F6 50%, #4CB5F9 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }

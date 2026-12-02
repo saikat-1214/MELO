@@ -102,24 +102,24 @@ export const Navbar: React.FC = () => {
   const getNotifIcon = (type: string) => {
     switch (type) {
       case 'REQUEST_ACCEPTED':
-        return <CheckCircle2 className="h-4 w-4 text-[#7137A8]" />;
+        return <CheckCircle2 className="h-4 w-4 text-[#0095F6]" />;
       case 'JOIN_REQUEST':
         return <Clock className="h-4 w-4 text-amber-600" />;
       case 'ACTIVITY_CANCELLED':
         return <AlertCircle className="h-4 w-4 text-rose-600" />;
       default:
-        return <Calendar className="h-4 w-4 text-[#7137A8]" />;
+        return <Calendar className="h-4 w-4 text-[#0095F6]" />;
     }
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E8E7E2] bg-white/90 backdrop-blur-md transition-all">
+    <header className="sticky top-0 z-50 w-full border-b border-[#DBDBDB] bg-white/90 backdrop-blur-md transition-all">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo with Compass Detail and Gradient Arc */}
         <MeloLogo size="md" />
 
         {/* Central Navigation Pills */}
-        <nav className="hidden lg:flex items-center gap-1 bg-[#F1F3EF] p-1 rounded-2xl border border-[#E8E7E2]">
+        <nav className="hidden lg:flex items-center gap-1 bg-[#F5F5F5] p-1 rounded-2xl border border-[#DBDBDB]">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = location.pathname === link.path;
@@ -129,14 +129,14 @@ export const Navbar: React.FC = () => {
                 to={link.path}
                 className={`relative flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'bg-white text-[#7137A8] shadow-sm font-bold border border-[#7137A8]/20'
-                    : 'text-[#55545C] hover:text-[#26232B] hover:bg-white/60'
+                    ? 'bg-white text-[#0095F6] shadow-sm font-bold border border-[#0095F6]/20'
+                    : 'text-[#525252] hover:text-[#262626] hover:bg-white/60'
                 }`}
               >
-                <Icon className={`h-4 w-4 ${isActive ? 'text-[#7137A8]' : 'text-[#85828A]'}`} />
+                <Icon className={`h-4 w-4 ${isActive ? 'text-[#0095F6]' : 'text-[#737373]'}`} />
                 {link.label}
                 {link.badge && (
-                  <span className="ml-0.5 rounded-full bg-gradient-to-r from-[#FF9B32] to-[#F28B20] px-1.5 py-0.2 text-[8px] font-black text-slate-950 uppercase tracking-wider">
+                  <span className="ml-0.5 rounded-full bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] px-1.5 py-0.2 text-[8px] font-black text-white uppercase tracking-wider">
                     {link.badge}
                   </span>
                 )}
@@ -149,14 +149,14 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <Link
             to="/activities/create"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7137A8] to-[#9B51CA] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#7137A8]/20 hover:from-[#5F2D8E] hover:to-[#7137A8] active:scale-95 transition-all duration-200"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0095F6] px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-[#1877F2] active:scale-95 transition-all duration-200"
           >
             <PlusCircle className="h-4 w-4" />
             <span>Host Outing</span>
           </Link>
 
           {isAuthenticated ? (
-            <div className="flex items-center gap-2 pl-2 border-l border-[#E8E7E2]">
+            <div className="flex items-center gap-2 pl-2 border-l border-[#DBDBDB]">
               {/* Notification Bell with Badge */}
               <div className="relative" ref={notifRef}>
                 <button
@@ -177,7 +177,7 @@ export const Navbar: React.FC = () => {
                   <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white shadow-2xl border border-slate-200/90 overflow-hidden z-50">
                     <div className="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50/50">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#26232B]">Notifications</span>
+                        <span className="text-xs font-bold text-[#262626]">Notifications</span>
                         {unreadCount > 0 && (
                           <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
                             {unreadCount} unread
@@ -188,7 +188,7 @@ export const Navbar: React.FC = () => {
                         <button
                           onClick={() => markAllReadMutation.mutate()}
                           disabled={markAllReadMutation.isPending}
-                          className="text-[11px] font-semibold text-[#7137A8] hover:text-[#321044]"
+                          className="text-[11px] font-semibold text-[#0095F6] hover:text-[#121212]"
                         >
                           Mark all as read
                         </button>
@@ -205,7 +205,7 @@ export const Navbar: React.FC = () => {
                           <div
                             key={n.id}
                             className={`p-3.5 transition flex items-start gap-3 ${
-                              n.is_read ? 'bg-white hover:bg-slate-50' : 'bg-[#F1EAF8]/40 hover:bg-[#F1EAF8]/70'
+                              n.is_read ? 'bg-white hover:bg-slate-50' : 'bg-[#EFEFEF]/40 hover:bg-[#EFEFEF]/70'
                             }`}
                           >
                             <div className="mt-0.5 shrink-0">{getNotifIcon(n.notification_type)}</div>
@@ -217,14 +217,14 @@ export const Navbar: React.FC = () => {
                                     if (!n.is_read) markReadMutation.mutate(n.id);
                                     setIsNotifOpen(false);
                                   }}
-                                  className="text-xs font-bold text-[#26232B] hover:text-[#7137A8] block truncate"
+                                  className="text-xs font-bold text-[#262626] hover:text-[#0095F6] block truncate"
                                 >
                                   {n.title}
                                 </Link>
                               ) : (
-                                <p className="text-xs font-bold text-[#26232B] truncate">{n.title}</p>
+                                <p className="text-xs font-bold text-[#262626] truncate">{n.title}</p>
                               )}
-                              <p className="text-[11px] text-[#55545C] mt-0.5 line-clamp-2 leading-relaxed">
+                              <p className="text-[11px] text-[#525252] mt-0.5 line-clamp-2 leading-relaxed">
                                 {n.content}
                               </p>
                               <span className="text-[9px] text-slate-400 mt-1 block">
@@ -238,7 +238,7 @@ export const Navbar: React.FC = () => {
                               <button
                                 onClick={() => markReadMutation.mutate(n.id)}
                                 title="Mark read"
-                                className="shrink-0 p-1 text-slate-400 hover:text-[#7137A8]"
+                                className="shrink-0 p-1 text-slate-400 hover:text-[#0095F6]"
                               >
                                 <Check className="h-3.5 w-3.5" />
                               </button>
@@ -254,9 +254,9 @@ export const Navbar: React.FC = () => {
               {/* Profile Capsule */}
               <Link
                 to="/profile"
-                className="flex items-center gap-2.5 rounded-xl border border-[#E8E7E2] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#7137A8]/30 hover:shadow-sm transition-all"
+                className="flex items-center gap-2.5 rounded-xl border border-[#DBDBDB] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#0095F6]/30 hover:shadow-sm transition-all"
               >
-                <div className="h-6 w-6 rounded-lg bg-gradient-to-tr from-[#7137A8] to-[#FF9B32] text-white flex items-center justify-center font-bold text-[11px] shadow-sm">
+                <div className="h-6 w-6 rounded-lg bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] text-white flex items-center justify-center font-bold text-[11px] shadow-sm">
                   {user?.display_name ? user.display_name.charAt(0).toUpperCase() : <UserIcon className="h-3.5 w-3.5" />}
                 </div>
                 <span className="max-w-[110px] truncate font-medium text-slate-800">
@@ -275,13 +275,13 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center gap-2 pl-1">
               <Link
                 to="/login"
-                className="rounded-xl px-3.5 py-2 text-xs font-semibold text-[#55545C] hover:text-[#26232B] hover:bg-slate-100 transition"
+                className="rounded-xl px-3.5 py-2 text-xs font-semibold text-[#525252] hover:text-[#262626] hover:bg-slate-100 transition"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="rounded-xl bg-[#FF9B32] hover:bg-[#F28B20] px-4 py-2 text-xs font-bold text-slate-950 shadow-sm hover:scale-[1.02] active:scale-95 transition"
+                className="rounded-xl bg-[#0095F6] hover:bg-[#1877F2] px-4 py-2 text-xs font-bold text-white shadow-sm hover:scale-[1.02] active:scale-95 transition"
               >
                 Join MELO
               </Link>
