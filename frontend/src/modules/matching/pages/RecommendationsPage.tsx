@@ -13,6 +13,7 @@ import {
   Compass,
   Loader2,
 } from 'lucide-react';
+import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
 interface RecommendationBreakdown {
   interest_score: number;
@@ -343,7 +344,7 @@ export const RecommendationsPage: React.FC = () => {
                     {/* Header with Match Score Badge */}
                     <div className="flex items-center justify-between">
                       <span className="rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
-                        {item.activity.category.icon} {item.activity.category.name}
+                        <CategoryIcon icon={item.activity.category.icon} /> {item.activity.category.name}
                       </span>
                       <div className="flex items-center gap-1.5 rounded-full bg-surface-3 border border-[#0095F6]/30 px-3 py-1 text-xs font-extrabold text-[#0095F6]">
                         <Sparkles className="h-3.5 w-3.5 text-amber-500" />

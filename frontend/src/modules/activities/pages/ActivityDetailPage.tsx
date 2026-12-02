@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { AvatarRing } from '@/shared/components/AvatarRing';
 import { categoryCover } from '@/shared/utils/categoryCover';
+import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
 interface ParsedItineraryStop {
   step: number;
@@ -264,7 +265,7 @@ export const ActivityDetailPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
-              {activity.category.icon} {activity.category.name}
+              <CategoryIcon icon={activity.category.icon} /> {activity.category.name}
             </span>
             <span
               className={`rounded-xl px-3 py-1 text-xs font-bold ${

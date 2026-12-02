@@ -25,6 +25,7 @@ import {
   LayoutGrid,
   Map as MapIcon,
 } from 'lucide-react';
+import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
 interface BackendHealth {
   status: string;
@@ -293,7 +294,7 @@ export const DiscoverPage: React.FC = () => {
                   : 'bg-surface border border-line text-ink-2 hover:border-[#0095F6]/40 hover:bg-surface-3/30'
               }`}
             >
-              <span>{cat.icon}</span>
+              <CategoryIcon icon={cat.icon} />
               <span>{cat.name}</span>
             </button>
           ))}
@@ -320,7 +321,7 @@ export const DiscoverPage: React.FC = () => {
                   {/* Category & Status Header */}
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
-                      <span>{act.category.icon}</span>
+                      <CategoryIcon icon={act.category.icon} />
                       <span>{act.category.name}</span>
                     </span>
 

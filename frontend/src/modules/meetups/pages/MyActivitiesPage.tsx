@@ -13,6 +13,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
 export const MyActivitiesPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'hosting' | 'joined' | 'requests'>('hosting');
@@ -107,7 +108,7 @@ export const MyActivitiesPage: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
-                      {act.category.icon} {act.category.name}
+                      <CategoryIcon icon={act.category.icon} /> {act.category.name}
                     </span>
                     <span
                       className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${
@@ -190,7 +191,7 @@ export const MyActivitiesPage: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
-                      {act.category.icon} {act.category.name}
+                      <CategoryIcon icon={act.category.icon} /> {act.category.name}
                     </span>
                     <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-[10px] font-bold text-[#0095F6] border border-[#0095F6]/30">
                       Confirmed Companion
