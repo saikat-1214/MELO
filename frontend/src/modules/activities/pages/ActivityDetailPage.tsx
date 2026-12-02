@@ -313,7 +313,7 @@ export const ActivityDetailPage: React.FC = () => {
                         <h3 className="text-sm font-bold text-ink">
                           Planned Outing Itinerary ({stops.length} Stops)
                         </h3>
-                        <p className="text-[11px] text-ink-3">
+                        <p className="text-xs text-ink-3">
                           Route planned by host with estimated arrival times
                         </p>
                       </div>
@@ -323,7 +323,7 @@ export const ActivityDetailPage: React.FC = () => {
                   <div className="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-[#0095F6]/30">
                     {stops.map((stop) => (
                       <div key={stop.step} className="relative flex items-start gap-3 group">
-                        <span className="absolute -left-6 flex h-5 w-5 items-center justify-center rounded-full bg-[#0095F6] text-white text-[10px] font-bold ring-4 ring-white shadow-xs">
+                        <span className="absolute -left-6 flex h-5 w-5 items-center justify-center rounded-full bg-[#0095F6] text-white text-xs font-bold ring-4 ring-white shadow-xs">
                           {stop.step}
                         </span>
                         <div className="flex-1 bg-surface/80 rounded-xl border border-line p-3 shadow-2xs space-y-1">
@@ -333,7 +333,7 @@ export const ActivityDetailPage: React.FC = () => {
                               {stop.name}
                             </span>
                             {stop.time && (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-surface-3 px-2 py-0.5 text-[10px] font-bold text-[#0095F6]">
+                              <span className="inline-flex items-center gap-1 rounded-md bg-surface-3 px-2 py-0.5 text-xs font-bold text-[#0095F6]">
                                 <Clock className="h-3 w-3" />
                                 {stop.time}
                               </span>
@@ -364,7 +364,7 @@ export const ActivityDetailPage: React.FC = () => {
               <span>Verified Public Meeting Landmark:</span>
               <span className="underline decoration-[#0095F6]/40">{activity.location_landmark}</span>
             </p>
-            <p className="text-[11px] text-ink-3 leading-relaxed">
+            <p className="text-xs text-ink-3 leading-relaxed">
               For mutual safety, all MELO meetups are anchored at public landmarks. Never agree to meet at private residences or secluded locations.
             </p>
           </div>
@@ -451,12 +451,12 @@ export const ActivityDetailPage: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       <p className="text-xs font-bold text-ink truncate">{p.display_name}</p>
                       {p.role === 'HOST' && (
-                        <span className="rounded-md bg-surface-3 px-1.5 py-0.5 text-[10px] font-bold text-[#0095F6]">
+                        <span className="rounded-md bg-surface-3 px-1.5 py-0.5 text-xs font-bold text-[#0095F6]">
                           Host
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-ink-4 truncate">
+                    <p className="text-xs text-ink-4 truncate">
                       {p.general_location || 'Community Member'}
                     </p>
                   </div>
@@ -479,7 +479,7 @@ export const ActivityDetailPage: React.FC = () => {
         <div className="space-y-6">
           {/* Organizer Card */}
           <div className="rounded-3xl border border-line/90 bg-surface p-6 shadow-soft space-y-4">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-4">
               Activity Organizer
             </span>
 
@@ -503,7 +503,7 @@ export const ActivityDetailPage: React.FC = () => {
                   {activity.host.general_location}
                   {activity.host.age ? ` • ${activity.host.age} yrs` : ''}
                 </p>
-                <span className="inline-block mt-1 rounded-md bg-surface-3 px-2 py-0.5 text-[10px] font-bold text-[#0095F6]">
+                <span className="inline-block mt-1 rounded-md bg-surface-3 px-2 py-0.5 text-xs font-bold text-[#0095F6]">
                   Verified Host
                 </span>
               </div>
@@ -529,7 +529,7 @@ export const ActivityDetailPage: React.FC = () => {
                     <Sparkles className="h-4 w-4 text-[#FF3040]" />
                     You are the Host
                   </p>
-                  <p className="text-[11px] text-[#EFEFEF]">
+                  <p className="text-xs text-[#EFEFEF]">
                     Review join requests and manage your participants.
                   </p>
                 </div>
@@ -539,7 +539,7 @@ export const ActivityDetailPage: React.FC = () => {
                   className="w-full flex items-center justify-between rounded-2xl bg-[#0095F6] px-4 py-3 text-xs font-bold text-white shadow-md hover:bg-[#1877F2] transition"
                 >
                   <span>Review Join Requests</span>
-                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-extrabold">
+                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-extrabold">
                     {pendingRequestsCount} pending
                   </span>
                 </button>
@@ -566,7 +566,7 @@ export const ActivityDetailPage: React.FC = () => {
                     <CheckCircle2 className="h-4 w-4 text-[#0095F6]" />
                     Confirmed Companion
                   </p>
-                  <p className="text-[11px] text-ink-3">
+                  <p className="text-xs text-ink-3">
                     You are attending this activity. Meet at the designated landmark on time!
                   </p>
                 </div>
@@ -590,7 +590,7 @@ export const ActivityDetailPage: React.FC = () => {
                   <Clock className="h-4 w-4 text-amber-600" />
                   Request Pending Review
                 </p>
-                <p className="text-[11px] text-amber-700">
+                <p className="text-xs text-amber-700">
                   Your request has been submitted to {activity.host.display_name}. You will be admitted once the host approves.
                 </p>
               </div>
@@ -612,7 +612,7 @@ export const ActivityDetailPage: React.FC = () => {
                     Outing is Full
                   </button>
                 )}
-                <p className="text-[11px] text-ink-4 text-center">
+                <p className="text-xs text-ink-4 text-center">
                   The host will review your profile and greeting note before approving.
                 </p>
               </div>
@@ -635,7 +635,7 @@ export const ActivityDetailPage: React.FC = () => {
           <div className="text-center pt-2">
             <button
               onClick={() => setIsReportOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-4 hover:text-rose-600 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-4 hover:text-rose-600 transition"
             >
               <ShieldAlert className="h-3.5 w-3.5" />
               <span>Report safety violation or dating attempt</span>
@@ -732,14 +732,14 @@ export const ActivityDetailPage: React.FC = () => {
                             {req.requester.display_name}{' '}
                             {req.requester.age ? `• ${req.requester.age} yrs` : ''}
                           </p>
-                          <p className="text-[11px] text-ink-3">
+                          <p className="text-xs text-ink-3">
                             {req.requester.general_location}
                           </p>
                         </div>
                       </div>
 
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           req.status === 'PENDING'
                             ? 'bg-amber-100 text-amber-800'
                             : req.status === 'ACCEPTED'
@@ -762,7 +762,7 @@ export const ActivityDetailPage: React.FC = () => {
                         {req.requester.interests.map((interest, idx) => (
                           <span
                             key={idx}
-                            className="rounded-md bg-surface-3/80 px-2 py-0.5 text-[10px] font-medium text-ink-2"
+                            className="rounded-md bg-surface-3/80 px-2 py-0.5 text-xs font-medium text-ink-2"
                           >
                             {interest}
                           </span>

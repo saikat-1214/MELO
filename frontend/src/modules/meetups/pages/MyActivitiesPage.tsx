@@ -111,7 +111,7 @@ export const MyActivitiesPage: React.FC = () => {
                       <CategoryIcon icon={act.category.icon} /> {act.category.name}
                     </span>
                     <span
-                      className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${
+                      className={`rounded-lg px-2.5 py-0.5 text-xs font-bold ${
                         act.status === 'PUBLISHED'
                           ? 'bg-surface-3 text-[#0095F6] border border-[#0095F6]/30'
                           : act.status === 'FULL'
@@ -144,7 +144,7 @@ export const MyActivitiesPage: React.FC = () => {
                 </div>
 
                 <div className="pt-3 border-t border-line flex items-center justify-between">
-                  <span className="rounded-md bg-surface-3 px-2 py-1 text-[11px] font-bold text-[#0095F6]">
+                  <span className="rounded-md bg-surface-3 px-2 py-1 text-xs font-bold text-[#0095F6]">
                     Host Controls
                   </span>
                   <Link
@@ -193,7 +193,7 @@ export const MyActivitiesPage: React.FC = () => {
                     <span className="rounded-xl bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">
                       <CategoryIcon icon={act.category.icon} /> {act.category.name}
                     </span>
-                    <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-[10px] font-bold text-[#0095F6] border border-[#0095F6]/30">
+                    <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-xs font-bold text-[#0095F6] border border-[#0095F6]/30">
                       Confirmed Companion
                     </span>
                   </div>
@@ -267,7 +267,7 @@ export const MyActivitiesPage: React.FC = () => {
                       {req.activity_title || 'Outing Meetup'}
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                         req.status === 'PENDING'
                           ? 'bg-amber-100 text-amber-800'
                           : req.status === 'ACCEPTED'
@@ -283,7 +283,7 @@ export const MyActivitiesPage: React.FC = () => {
                       Your note: "{req.note}"
                     </p>
                   )}
-                  <p className="text-[11px] text-ink-4">
+                  <p className="text-xs text-ink-4">
                     Submitted on {new Date(req.created_at).toLocaleDateString()}
                   </p>
                 </div>

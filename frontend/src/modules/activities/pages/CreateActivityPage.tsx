@@ -365,7 +365,7 @@ export const CreateActivityPage: React.FC = () => {
 
           {/* Quick Preset Buttons */}
           <div className="pt-2">
-            <span className="text-[11px] font-bold text-ink-3 uppercase tracking-wider block mb-2">
+            <span className="text-xs font-bold text-ink-3 uppercase tracking-wider block mb-2">
               ⚡ Quick Outing Ideas &amp; Itineraries:
             </span>
             <div className="flex flex-wrap gap-2">
@@ -421,7 +421,7 @@ export const CreateActivityPage: React.FC = () => {
 
             {showItineraryBuilder && (
               <div className="space-y-3 pt-1">
-                <p className="text-[11px] text-ink-3 leading-relaxed">
+                <p className="text-xs text-ink-3 leading-relaxed">
                   Map out the sequence of spots (pandals, cafes, landmarks) so companions know the route and timings.
                 </p>
 
@@ -432,7 +432,7 @@ export const CreateActivityPage: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface-3 text-[11px] font-extrabold text-[#0095F6]">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface-3 text-xs font-extrabold text-[#0095F6]">
                           {idx + 1}
                         </span>
                         <span className="text-xs font-bold text-ink-2">Stop #{idx + 1}</span>
@@ -572,7 +572,7 @@ export const CreateActivityPage: React.FC = () => {
               <label className="text-xs font-semibold text-ink-2">
                 Participant Capacity Limit: <span className="text-[#0095F6] font-bold">{capacity} members</span>
               </label>
-              <span className="text-[11px] text-ink-4">Keep small for cohesive groups (2-20)</span>
+              <span className="text-xs text-ink-4">Keep small for cohesive groups (2-20)</span>
             </div>
             <input
               type="range"

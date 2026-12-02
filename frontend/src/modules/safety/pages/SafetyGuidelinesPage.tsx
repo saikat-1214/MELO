@@ -77,7 +77,7 @@ export const SafetyGuidelinesPage: React.FC = () => {
                 <div className="h-11 w-11 rounded-xl bg-surface-3 text-[#0095F6] flex items-center justify-center border border-[#0095F6]/20">
                   <Icon className="h-5 w-5 text-[#0095F6]" />
                 </div>
-                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${rule.badgeColor}`}>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-black uppercase tracking-wider ${rule.badgeColor}`}>
                   {rule.badge}
                 </span>
               </div>
@@ -105,19 +105,19 @@ export const SafetyGuidelinesPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div className="rounded-2xl bg-white/5 p-4 border border-white/10 space-y-2">
             <span className="font-bold text-[#FF3040]">1. Instant Blocking</span>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <p className="text-slate-300 text-xs leading-relaxed">
               When you block a member, they are immediately and bidirectionally hidden from all your activities, chats, and discovery feeds.
             </p>
           </div>
           <div className="rounded-2xl bg-white/5 p-4 border border-white/10 space-y-2">
             <span className="font-bold text-[#FF3040]">2. Classified Reports</span>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <p className="text-slate-300 text-xs leading-relaxed">
               Reports are categorized (Harassment, Dating Solicitation, No-Show, Safety Violation) and logged into an immutable audit trail.
             </p>
           </div>
           <div className="rounded-2xl bg-white/5 p-4 border border-white/10 space-y-2">
             <span className="font-bold text-[#FF3040]">3. Moderation Action</span>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <p className="text-slate-300 text-xs leading-relaxed">
               Violators face temporary warnings or permanent account suspension, protecting the community from repeat offenses.
             </p>
           </div>

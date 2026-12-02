@@ -603,7 +603,7 @@ export const OnboardingPage: React.FC = () => {
                         <h3 className="text-xs font-bold text-ink-2 tracking-wide">
                           {cat.title}
                         </h3>
-                        <p className="text-[11px] text-ink-4">
+                        <p className="text-xs text-ink-4">
                           {cat.description}
                         </p>
                       </div>
@@ -709,7 +709,7 @@ export const OnboardingPage: React.FC = () => {
               </table>
             </div>
 
-            <p className="text-[11px] text-ink-4">
+            <p className="text-xs text-ink-4">
               * The AI service uses this temporal matrix to rank weekend hikes, evening pandal hopping, and stadium matches that align with your free hours.
             </p>
           </div>

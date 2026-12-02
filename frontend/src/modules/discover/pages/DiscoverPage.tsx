@@ -9,10 +9,6 @@ import {
   Compass,
   Sparkles,
   PlusCircle,
-  Server,
-  Database,
-  CheckCircle2,
-  AlertCircle,
   Search,
   Users,
   MapPin,
@@ -27,33 +23,11 @@ import {
 } from 'lucide-react';
 import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
-interface BackendHealth {
-  status: string;
-  service: string;
-  version: string;
-  environment: string;
-  database: {
-    connected: boolean;
-    latency_ms: number;
-    message: string;
-  };
-}
-
 export const DiscoverPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedCity, setSelectedCity] = useState<string>('');
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
-
-  // 1. Live health query to the backend
-  const { data: health, isLoading: isHealthLoading } = useQuery<BackendHealth>({
-    queryKey: ['backend-health'],
-    queryFn: async () => {
-      const res = await apiClient.get<BackendHealth>('/health');
-      return res.data;
-    },
-    refetchInterval: 15000,
-  });
 
   // 2. Fetch categories
   const { data: remoteCategories } = useQuery<CategorySummary[]>({
@@ -119,29 +93,29 @@ export const DiscoverPage: React.FC = () => {
   return (
     <div className="space-y-10 pb-16">
       {/* Immersive Modern Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-surface p-8 sm:p-12 lg:p-16 text-ink shadow-sm border border-line">
+      <section className="relative overflow-hidden rounded-3xl bg-surface p-6 sm:p-8 lg:p-10 text-ink shadow-sm border border-line">
         <div className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)]" />
 
-        <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#FF3040]/10 px-4 py-1.5 text-xs font-semibold tracking-wide border border-[#FF3040]/20">
+        <div className="relative z-10 max-w-3xl space-y-4">
+          <div className="hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#FF3040]/10 px-4 py-1.5 text-xs font-semibold tracking-wide border border-[#FF3040]/20">
             <span className="flex h-2 w-2 rounded-full bg-[#FF3040] animate-pulse" />
             <span className="text-[#FF3040] font-bold">Platonic &amp; Activity-First</span>
             <span className="text-ink-4">&bull;</span>
             <span className="text-ink-2">Not A Dating Platform</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1]">
             Find companions for the experiences{' '}
             <span className="text-gradient-brand">
               you love.
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-ink-3 font-normal max-w-2xl leading-relaxed">
+          <p className="hidden sm:block text-sm sm:text-base text-ink-3 font-normal max-w-2xl leading-relaxed">
             From festival pandal hopping and stadium football matches to mountain treks and café visits — never miss an adventure simply because your friends are unavailable.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-1 flex flex-wrap items-center gap-3">
             <Link
               to="/activities/create"
               className="inline-flex items-center gap-2.5 rounded-2xl bg-[#0095F6] hover:bg-[#1877F2] text-white px-6 py-3.5 text-sm font-bold shadow-lg active:scale-95 transition-all duration-200"
@@ -158,26 +132,10 @@ export const DiscoverPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="pt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-ink-4">Popular Outings:</span>
-            {[
-              { label: '🪔 Durga Puja Pandal Hopping', city: 'Kolkata' },
-              { label: '⚽ 5-a-side Football Friendly', city: 'Bengaluru' },
-              { label: '☕ Café & Book Club', city: 'Mumbai' },
-              { label: '📸 Street Photography Walk', city: 'Delhi' },
-            ].map((tag, i) => (
-              <span
-                key={i}
-                className="rounded-full bg-surface-2 border border-line px-3 py-1 text-xs text-ink-2"
-              >
-                {tag.label}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Trust & Architecture Diagnostic Bar */}
+      {/* Trust Bar */}
       <section className="rounded-2xl border border-line/80 bg-surface/90 backdrop-blur-sm p-4 shadow-soft">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-6 text-ink-3">
@@ -191,40 +149,6 @@ export const DiscoverPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Live Diagnostic Badges */}
-          <div className="flex items-center gap-2 font-mono text-[11px]">
-            <div className="flex items-center gap-1.5 rounded-lg bg-surface-2 border border-line px-2.5 py-1">
-              <Server className="h-3.5 w-3.5 text-ink-3" />
-              <span className="text-ink-3">API:</span>
-              {isHealthLoading ? (
-                <span className="text-ink-4">checking...</span>
-              ) : health?.status === 'healthy' ? (
-                <span className="text-[#0095F6] font-bold flex items-center gap-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0095F6]" /> Online
-                </span>
-              ) : (
-                <span className="text-amber-700 font-bold flex items-center gap-1">
-                  <AlertCircle className="h-3.5 w-3.5 text-amber-500" /> Degraded
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1.5 rounded-lg bg-surface-2 border border-line px-2.5 py-1">
-              <Database className="h-3.5 w-3.5 text-ink-3" />
-              <span className="text-ink-3">DB:</span>
-              {isHealthLoading ? (
-                <span className="text-ink-4">checking...</span>
-              ) : health?.database?.connected ? (
-                <span className="text-[#0095F6] font-bold flex items-center gap-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0095F6]" /> PostgreSQL ({health.database.latency_ms}ms)
-                </span>
-              ) : (
-                <span className="text-amber-700 font-semibold flex items-center gap-1">
-                  <AlertCircle className="h-3.5 w-3.5 text-amber-500" /> PostgreSQL Standby
-                </span>
-              )}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -327,7 +251,7 @@ export const DiscoverPage: React.FC = () => {
 
                     {act.viewer_status !== 'NONE' && (
                       <span
-                        className={`rounded-lg px-2 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-lg px-2 py-0.5 text-xs font-bold ${
                           act.viewer_status === 'HOST'
                             ? 'bg-sky-100 text-sky-800'
                             : act.viewer_status === 'MEMBER'
@@ -375,7 +299,7 @@ export const DiscoverPage: React.FC = () => {
 
                   {/* Spots remaining progress */}
                   <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-ink-3">
+                    <div className="flex items-center justify-between text-xs font-semibold text-ink-3">
                       <span className="flex items-center gap-1 text-ink-2">
                         <Users className="h-3.5 w-3.5 text-[#0095F6]" />
                         {act.participant_count} / {act.max_participants} Attending
@@ -407,7 +331,7 @@ export const DiscoverPage: React.FC = () => {
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-ink truncate">{act.host.display_name}</p>
-                      <p className="text-[10px] text-ink-4">Organizer</p>
+                      <p className="text-xs text-ink-4">Organizer</p>
                     </div>
                   </div>
 
@@ -464,17 +388,17 @@ export const DiscoverPage: React.FC = () => {
                 <div className="rounded-xl bg-surface-2 p-3.5 border border-line">
                   <span className="text-base">🪔</span>
                   <p className="text-xs font-bold text-ink mt-1">Festival Trails</p>
-                  <p className="text-[11px] text-ink-3">Group pandal hopping with fellow culture enthusiasts</p>
+                  <p className="text-xs text-ink-3">Group pandal hopping with fellow culture enthusiasts</p>
                 </div>
                 <div className="rounded-xl bg-surface-2 p-3.5 border border-line">
                   <span className="text-base">⚽</span>
                   <p className="text-xs font-bold text-ink mt-1">Sports &amp; Fitness</p>
-                  <p className="text-[11px] text-ink-3">Never cancel turf football because someone bailed</p>
+                  <p className="text-xs text-ink-3">Never cancel turf football because someone bailed</p>
                 </div>
                 <div className="rounded-xl bg-surface-2 p-3.5 border border-line">
                   <span className="text-base">☕</span>
                   <p className="text-xs font-bold text-ink mt-1">Café Hopping</p>
-                  <p className="text-[11px] text-ink-3">Explore hidden gems and specialty brews together</p>
+                  <p className="text-xs text-ink-3">Explore hidden gems and specialty brews together</p>
                 </div>
               </div>
             </div>

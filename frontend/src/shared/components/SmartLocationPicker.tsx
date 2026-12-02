@@ -322,7 +322,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
                     }`}
                   >
                     <span>{s.name}</span>
-                    <span className="text-[10px] text-ink-4 font-mono">{s.code}</span>
+                    <span className="text-xs text-ink-4 font-mono">{s.code}</span>
                   </button>
                 ))
               ) : (
@@ -344,7 +344,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
               District *
             </label>
             {state && (
-              <span className="text-[10px] text-brand-600 font-medium">
+              <span className="text-xs text-brand-600 font-medium">
                 {availableDistricts.length} in {state}
               </span>
             )}
@@ -407,7 +407,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
           {/* Post Office / Locality Suggestions from PIN code */}
           {localities.length > 0 && (
             <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] text-ink-4 font-semibold">
+              <span className="text-xs text-ink-4 font-semibold">
                 Areas in {pincode}:
               </span>
               {localities.slice(0, 5).map((loc) => (
@@ -415,7 +415,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
                   type="button"
                   key={loc}
                   onClick={() => setCity(loc)}
-                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium transition ${
+                  className={`rounded-md px-1.5 py-0.5 text-xs font-medium transition ${
                     city.trim().toLowerCase() === loc.toLowerCase()
                       ? 'bg-brand-600 text-white font-bold'
                       : 'bg-surface-3 text-ink-2 hover:bg-surface-3'
@@ -437,7 +437,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
               PIN / Postal Code
             </label>
             {isPinLoading && (
-              <span className="text-[10px] text-ink-4 flex items-center gap-1">
+              <span className="text-xs text-ink-4 flex items-center gap-1">
                 <Loader2 className="h-3 w-3 animate-spin text-brand-600" />
                 Verifying PIN...
               </span>
@@ -471,7 +471,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
 
           {/* Verification Status Tag */}
           {pinStatus === 'valid' && pinFeedback && (
-            <p className="text-[11px] font-medium text-[#0095F6] mt-1 flex items-center gap-1">
+            <p className="text-xs font-medium text-[#0095F6] mt-1 flex items-center gap-1">
               <Check className="h-3 w-3 text-[#0095F6] shrink-0" />
               <span>{pinFeedback}</span>
             </p>
@@ -483,7 +483,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
           <div className="rounded-xl border border-[#0095F6]/30 bg-surface-3/70 p-2.5 flex items-start gap-2 shadow-xs">
             <MapPin className="h-4 w-4 text-[#0095F6] shrink-0 mt-0.5" />
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold text-[#0095F6] uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#0095F6] uppercase tracking-wider block">
                 Selected Regional Locality:
               </span>
               <p className="text-xs font-semibold text-ink break-words leading-tight">
@@ -507,7 +507,7 @@ export const SmartLocationPicker: React.FC<SmartLocationPickerProps> = ({
             <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-semibold">{pinFeedback}</p>
-              <p className="text-[11px] text-amber-700 mt-0.5">
+              <p className="text-xs text-amber-700 mt-0.5">
                 PIN codes must match the selected district to ensure accurate companion radius discovery.
               </p>
             </div>

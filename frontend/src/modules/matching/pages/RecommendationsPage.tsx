@@ -12,6 +12,8 @@ import {
   Users,
   Compass,
   Loader2,
+  Info,
+  ChevronDown,
 } from 'lucide-react';
 import { CategoryIcon } from '@/shared/components/CategoryIcon';
 
@@ -182,7 +184,7 @@ export const RecommendationsPage: React.FC = () => {
                 setLocationWeight(20);
                 setCategoryWeight(10);
               }}
-              className="text-[11px] font-semibold text-[#0095F6] hover:underline"
+              className="text-xs font-semibold text-[#0095F6] hover:underline"
             >
               Reset to Defaults (40/30/20/10)
             </button>
@@ -260,50 +262,38 @@ export const RecommendationsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Model Transparency Formula Breakdown Card */}
-      <div className="rounded-3xl border border-line/90 bg-surface p-6 shadow-soft space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-line pb-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 text-sky-600 text-xs font-bold">
-              ∑
-            </span>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-ink-2">
-                Heuristic Scoring Formula
-              </h3>
-              <p className="text-[11px] text-ink-4">
-                Score S = 0.40 · S(interests) + 0.30 · S(schedule) + 0.20 · S(locality) + 0.10 · S(category)
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-surface-3 px-3 py-1 text-[11px] font-bold text-[#0095F6] border border-[#0095F6]/30">
-            Active Version: {actRecData?.algorithm_version || 'v1.0-deterministic'}
+      {/* How matches are scored */}
+      <details className="group rounded-3xl border border-line bg-surface p-5 shadow-soft">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-ink">
+          <span className="flex items-center gap-2">
+            <Info className="h-4 w-4 text-[#0095F6]" />
+            How matches are scored
           </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <ChevronDown className="h-4 w-4 text-ink-3 transition group-open:rotate-180" />
+        </summary>
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
           <div className="rounded-2xl bg-surface-3 border border-[#0095F6]/20 p-3 space-y-1">
             <span className="text-lg font-black text-[#0095F6]">{interestWeight}%</span>
-            <p className="text-[11px] font-bold text-ink">Interest Overlap</p>
-            <p className="text-[10px] text-[#0095F6]">Jaccard common tags</p>
+            <p className="text-xs font-bold text-ink">Interest Overlap</p>
+            <p className="text-xs text-[#0095F6]">Shared interests</p>
           </div>
           <div className="rounded-2xl bg-surface-3/60 border border-[#4CB5F9]/20 p-3 space-y-1">
             <span className="text-lg font-black text-[#4CB5F9]">{scheduleWeight}%</span>
-            <p className="text-[11px] font-bold text-ink">Schedule Overlap</p>
-            <p className="text-[10px] text-[#4CB5F9]">Mutual time slots</p>
+            <p className="text-xs font-bold text-ink">Schedule Overlap</p>
+            <p className="text-xs text-[#4CB5F9]">Free at the same times</p>
           </div>
           <div className="rounded-2xl bg-sky-50/60 border border-sky-100 p-3 space-y-1">
             <span className="text-lg font-black text-sky-700">{locationWeight}%</span>
-            <p className="text-[11px] font-bold text-sky-900">Locality</p>
-            <p className="text-[10px] text-sky-600">District proximity</p>
+            <p className="text-xs font-bold text-sky-900">Locality</p>
+            <p className="text-xs text-sky-600">Nearby areas</p>
           </div>
           <div className="rounded-2xl bg-amber-50/60 border border-amber-100 p-3 space-y-1">
             <span className="text-lg font-black text-amber-700">{categoryWeight}%</span>
-            <p className="text-[11px] font-bold text-amber-900">Category Affinity</p>
-            <p className="text-[10px] text-amber-600">Preferred outing types</p>
+            <p className="text-xs font-bold text-amber-900">Category Affinity</p>
+            <p className="text-xs text-amber-600">Preferred outing types</p>
           </div>
         </div>
-      </div>
+      </details>
 
       {/* Auth Banner if Guest */}
       {!isAuthenticated && (
@@ -367,10 +357,10 @@ export const RecommendationsPage: React.FC = () => {
 
                     {/* Factor Breakdown Bars */}
                     <div className="rounded-2xl border border-line bg-surface-2/50 p-3 space-y-2">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-ink-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-ink-4">
                         Scoring Breakdown
                       </p>
-                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                      <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
                           <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Interests</span>
@@ -429,7 +419,7 @@ export const RecommendationsPage: React.FC = () => {
                     {item.explanations.length > 0 && (
                       <div className="space-y-1">
                         {item.explanations.map((exp, idx) => (
-                          <div key={idx} className="flex items-center gap-1.5 text-[11px] text-[#0095F6] font-medium">
+                          <div key={idx} className="flex items-center gap-1.5 text-xs text-[#0095F6] font-medium">
                             <CheckCircle2 className="h-3 w-3 text-[#0095F6] shrink-0" />
                             <span>{exp}</span>
                           </div>
@@ -494,7 +484,7 @@ export const RecommendationsPage: React.FC = () => {
                           <h3 className="text-sm font-bold text-ink">
                             {peer.display_name} {peer.age ? `• ${peer.age} yrs` : ''}
                           </h3>
-                          <p className="text-[11px] text-ink-3">{peer.general_location}</p>
+                          <p className="text-xs text-ink-3">{peer.general_location}</p>
                         </div>
                       </div>
 
@@ -510,14 +500,14 @@ export const RecommendationsPage: React.FC = () => {
 
                     {peer.shared_interests.length > 0 && (
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-4">
+                        <span className="text-xs font-bold uppercase tracking-wider text-ink-4">
                           Shared Hobbies &amp; Interests:
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {peer.shared_interests.map((interest, idx) => (
                             <span
                               key={idx}
-                              className="rounded-lg bg-surface-3 text-[#0095F6] border border-[#0095F6]/20 px-2 py-0.5 text-[10px] font-bold"
+                              className="rounded-lg bg-surface-3 text-[#0095F6] border border-[#0095F6]/20 px-2 py-0.5 text-xs font-bold"
                             >
                               {interest}
                             </span>
@@ -528,10 +518,10 @@ export const RecommendationsPage: React.FC = () => {
 
                     {/* Factor Breakdown Bars */}
                     <div className="rounded-2xl border border-line bg-surface-2/50 p-3 space-y-2">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-ink-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-ink-4">
                         Scoring Breakdown
                       </p>
-                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                      <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
                           <div className="flex justify-between text-ink-3 mb-0.5">
                             <span>Interests</span>
@@ -590,7 +580,7 @@ export const RecommendationsPage: React.FC = () => {
                     {peer.explanations.length > 0 && (
                       <div className="space-y-1">
                         {peer.explanations.map((exp, idx) => (
-                          <div key={idx} className="flex items-center gap-1.5 text-[11px] text-[#0095F6] font-medium">
+                          <div key={idx} className="flex items-center gap-1.5 text-xs text-[#0095F6] font-medium">
                             <CheckCircle2 className="h-3 w-3 text-[#0095F6] shrink-0" />
                             <span>{exp}</span>
                           </div>
@@ -600,7 +590,7 @@ export const RecommendationsPage: React.FC = () => {
                   </div>
 
                   <div className="pt-3 border-t border-line flex items-center justify-between">
-                    <span className="text-[11px] text-ink-4 font-medium">
+                    <span className="text-xs text-ink-4 font-medium">
                       Platonic Companion
                     </span>
                     <Link

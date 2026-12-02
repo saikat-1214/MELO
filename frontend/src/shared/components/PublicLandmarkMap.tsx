@@ -38,12 +38,12 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
           <ShieldCheck className="h-4 w-4 text-[#B2DFFC]" />
           <span className="text-xs font-bold text-white">Public Landmarks Only</span>
           <span className="text-ink-4 text-xs">•</span>
-          <span className="text-[11px] text-slate-300">
+          <span className="text-xs text-slate-300">
             {activities.length} outings plotted on public transit &amp; cultural hubs
           </span>
         </div>
 
-        <span className="rounded-full bg-[#0095F6]/25 px-3 py-0.5 text-[10px] font-extrabold text-[#B2DFFC] border border-[#0095F6]/40">
+        <span className="rounded-full bg-[#0095F6]/25 px-3 py-0.5 text-xs font-extrabold text-[#B2DFFC] border border-[#0095F6]/40">
           Geospatial View
         </span>
       </div>
@@ -94,7 +94,7 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
                 }`}
               >
                 <CategoryIcon icon={act.category.icon} className="h-4 w-4 text-sm" />
-                <span className="text-[11px] font-bold max-w-[120px] truncate">
+                <span className="text-xs font-bold max-w-[120px] truncate">
                   {act.location_landmark}
                 </span>
               </div>
@@ -135,7 +135,7 @@ export const PublicLandmarkMap: React.FC<PublicLandmarkMapProps> = ({ activities
             </div>
 
             <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-              <span className="text-[11px] text-ink-4">
+              <span className="text-xs text-ink-4">
                 Organized by {selectedActivity.host.display_name}
               </span>
               <Link

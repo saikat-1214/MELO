@@ -154,11 +154,11 @@ export const ProfilePage: React.FC = () => {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-xs text-ink-2">{interest.name}</span>
-                  <span className="rounded bg-brand-100 text-brand-800 px-1.5 py-0.5 text-[10px] font-bold">
+                  <span className="rounded bg-brand-100 text-brand-800 px-1.5 py-0.5 text-xs font-bold">
                     Level {interest.proficiency_level}/5
                   </span>
                 </div>
-                <p className="text-[10px] uppercase tracking-wider text-ink-4">
+                <p className="text-xs uppercase tracking-wider text-ink-4">
                   {interest.category}
                 </p>
               </div>

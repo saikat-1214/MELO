@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
               <strong className="text-white font-bold">Community Safety &amp; Trust:</strong> MELO is strictly for real-world shared experiences and platonic companionship. Meetups take place at verified public spots.
             </span>
           </div>
-          <span className="rounded-full bg-[#FF3040]/20 text-[#FF3040] border border-[#FF3040]/30 px-3 py-1 text-[10px] font-black uppercase tracking-wider shrink-0">
+          <span className="rounded-full bg-[#FF3040]/20 text-[#FF3040] border border-[#FF3040]/30 px-3 py-1 text-xs font-black uppercase tracking-wider shrink-0">
             Strictly Non-Dating
           </span>
         </div>
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
             <p className="text-xs text-ink-3 leading-relaxed">
               Bringing people together through shared interests, activities, and meaningful experiences.
             </p>
-            <p className="text-[11px] font-bold text-[#0095F6]">
+            <p className="text-xs font-bold text-[#0095F6]">
               "Find your people. Share your world."
             </p>
           </div>
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-3">
           <p>© {new Date().getFullYear()} MELO. All rights reserved. Built for authentic human connections.</p>
-          <div className="flex items-center gap-1 text-[11px]">
+          <div className="flex items-center gap-1 text-xs">
             <span>Crafted for real-world friendships</span>
             <Heart className="h-3 w-3 text-[#FF3040] fill-[#FF3040]" />
           </div>

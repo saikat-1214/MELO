@@ -185,12 +185,12 @@ export const MessagesPage: React.FC = () => {
                   <MessageSquare className="h-6 w-6" />
                 </div>
                 <p className="text-xs font-bold text-ink-2">No Active Chats</p>
-                <p className="text-[11px] text-ink-4 leading-relaxed">
+                <p className="text-xs text-ink-4 leading-relaxed">
                   Join an activity or host one to unlock authorized group messaging.
                 </p>
                 <Link
                   to="/"
-                  className="inline-block mt-2 rounded-xl bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 transition"
+                  className="inline-block mt-2 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition"
                 >
                   Explore Outings
                 </Link>
@@ -215,17 +215,17 @@ export const MessagesPage: React.FC = () => {
                       <p className="text-xs font-bold text-ink truncate max-w-[180px]">
                         {c.title}
                       </p>
-                      <span className="text-[10px] text-ink-4 font-medium">
+                      <span className="text-xs text-ink-4 font-medium">
                         {c.member_count} members
                       </span>
                     </div>
                     {c.last_message ? (
-                      <p className="text-[11px] text-ink-3 truncate">
+                      <p className="text-xs text-ink-3 truncate">
                         <strong className="text-ink-2">{c.last_message.sender_name}:</strong>{' '}
                         {c.last_message.content}
                       </p>
                     ) : (
-                      <p className="text-[11px] text-ink-4 italic">No messages yet</p>
+                      <p className="text-xs text-ink-4 italic">No messages yet</p>
                     )}
                   </button>
                 );
@@ -242,14 +242,14 @@ export const MessagesPage: React.FC = () => {
               <div className="p-4 border-b border-line bg-surface flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-ink">{selectedConv.title}</h3>
-                  <p className="text-[11px] text-ink-3">
+                  <p className="text-xs text-ink-3">
                     {selectedConv.member_count} confirmed companions in this chat
                   </p>
                 </div>
                 {selectedConv.activity_id && (
                   <Link
                     to={`/activities/${selectedConv.activity_id}`}
-                    className="inline-flex items-center gap-1 rounded-xl border border-line px-3 py-1.5 text-[11px] font-bold text-ink-2 hover:bg-surface-2 transition"
+                    className="inline-flex items-center gap-1 rounded-xl border border-line px-3 py-1.5 text-xs font-bold text-ink-2 hover:bg-surface-2 transition"
                   >
                     <span>View Activity</span>
                     <ExternalLink className="h-3 w-3" />
@@ -277,7 +277,7 @@ export const MessagesPage: React.FC = () => {
                     if (isSystem) {
                       return (
                         <div key={m.id} className="flex justify-center my-2">
-                          <span className="rounded-full bg-surface-3 px-3 py-1 text-[10px] font-semibold text-ink-3">
+                          <span className="rounded-full bg-surface-3 px-3 py-1 text-xs font-semibold text-ink-3">
                             {m.content}
                           </span>
                         </div>
@@ -290,7 +290,7 @@ export const MessagesPage: React.FC = () => {
                         className={`flex items-end gap-2.5 ${isMe ? 'justify-end' : 'justify-start'}`}
                       >
                         {!isMe && (
-                          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-[10px] font-bold text-white shadow-sm">
+                          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-white shadow-sm">
                             {m.sender_name?.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -302,13 +302,13 @@ export const MessagesPage: React.FC = () => {
                           }`}
                         >
                           {!isMe && (
-                            <p className="text-[10px] font-bold text-[#0095F6] mb-0.5">
+                            <p className="text-xs font-bold text-[#0095F6] mb-0.5">
                               {m.sender_name}
                             </p>
                           )}
                           <p className="whitespace-pre-wrap">{m.content}</p>
                           <span
-                            className={`text-[9px] mt-1 block text-right ${
+                            className={`text-xs mt-1 block text-right ${
                               isMe ? 'text-[#EFEFEF]' : 'text-ink-4'
                             }`}
                           >
@@ -375,7 +375,7 @@ export const MessagesPage: React.FC = () => {
                   <ShieldCheck className="h-4 w-4 text-[#0095F6]" />
                   Community Chat Standards:
                 </div>
-                <ul className="list-disc list-inside space-y-1 text-[11px] text-[#0095F6]">
+                <ul className="list-disc list-inside space-y-1 text-xs text-[#0095F6]">
                   <li>Coordinate logistics at the designated public landmark</li>
                   <li>No commercial selling or dating solicitations allowed</li>
                   <li>Respect all attendees' personal boundaries and privacy</li>

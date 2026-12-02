@@ -112,7 +112,7 @@ export const LoginPage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="rounded-2xl bg-surface-3/60 p-3.5 text-[11px] text-ink-3 flex items-center gap-2.5 border border-[#0095F6]/15">
+        <div className="rounded-2xl bg-surface-3/60 p-3.5 text-xs text-ink-3 flex items-center gap-2.5 border border-[#0095F6]/15">
           <ShieldCheck className="h-5 w-5 text-[#0095F6] shrink-0" />
           <span>Passwords securely hashed using bcrypt with rotating JWT tokens.</span>
         </div>

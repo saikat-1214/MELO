@@ -68,14 +68,14 @@ export const MeloLogo: React.FC<MeloLogoProps> = ({
               </span>
             </span>
           </span>
-          <span className="hidden sm:inline-block rounded-md bg-surface-3 px-1.5 py-0.5 text-[9px] font-bold text-[#0095F6] uppercase tracking-wider border border-[#0095F6]/20">
+          <span className="hidden 2xl:inline-block rounded-md bg-surface-3 px-1.5 py-0.5 text-[10px] font-bold text-[#0095F6] uppercase tracking-wider border border-[#0095F6]/20">
             Community
           </span>
         </div>
 
         {showTagline && (
           <span
-            className={`hidden sm:block text-[10px] font-semibold tracking-wider uppercase mt-0.5 ${
+            className={`hidden sm:block text-xs font-semibold tracking-wider uppercase mt-0.5 ${
               inverted ? 'text-slate-300' : 'text-ink-3'
             }`}
           >

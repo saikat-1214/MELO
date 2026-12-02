@@ -277,7 +277,7 @@ export const RegisterPage: React.FC = () => {
                 <p className="font-mono text-lg font-extrabold tracking-widest text-amber-950 mt-1">
                   {devOtp}
                 </p>
-                <p className="text-[10px] text-amber-700 mt-0.5">
+                <p className="text-xs text-amber-700 mt-0.5">
                   SMTP is not configured in .env. Click "Fill Code" to auto-fill for testing.
                 </p>
               </div>
@@ -296,7 +296,7 @@ export const RegisterPage: React.FC = () => {
             <Mail className="h-4 w-4 shrink-0 mt-0.5 text-[#0095F6]" />
             <div>
               <p className="font-semibold text-ink">Check your email inbox or spam folder</p>
-              <p className="text-[11px] text-ink-3 mt-0.5">
+              <p className="text-xs text-ink-3 mt-0.5">
                 We've sent an email containing your 6-digit confirmation code. If the email doesn't exist or is unreachable, the code will not arrive.
               </p>
             </div>
@@ -417,20 +417,20 @@ export const RegisterPage: React.FC = () => {
               </label>
 
               {isCheckingEmail && (
-                <span className="text-[10px] text-ink-4 flex items-center gap-1">
+                <span className="text-xs text-ink-4 flex items-center gap-1">
                   <Loader2 className="h-2.5 w-2.5 animate-spin text-[#0095F6]" />
                   Checking...
                 </span>
               )}
 
               {!isCheckingEmail && emailCheckResult?.is_valid && emailCheckResult.is_available && (
-                <span className="text-[11px] font-semibold text-[#0095F6] flex items-center gap-1">
+                <span className="text-xs font-semibold text-[#0095F6] flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3" /> Valid email
                 </span>
               )}
 
               {!isCheckingEmail && emailCheckResult && !emailCheckResult.is_available && (
-                <span className="text-[11px] font-semibold text-rose-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-rose-600 flex items-center gap-1">
                   <AlertCircle className="h-3 w-3" /> Already registered
                 </span>
               )}
@@ -550,7 +550,7 @@ export const RegisterPage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="rounded-2xl bg-surface-3/60 p-3.5 text-[11px] text-ink-3 flex items-center gap-2.5 border border-[#0095F6]/15">
+        <div className="rounded-2xl bg-surface-3/60 p-3.5 text-xs text-ink-3 flex items-center gap-2.5 border border-[#0095F6]/15">
           <ShieldCheck className="h-5 w-5 text-[#0095F6] shrink-0" />
           <span>
             Real-time MX verification, disposable domain blocking, and 6-digit OTP verification protect community integrity.

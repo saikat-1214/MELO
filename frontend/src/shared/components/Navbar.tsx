@@ -95,12 +95,12 @@ export const Navbar: React.FC = () => {
   const notifications = notifData?.items || [];
 
   const navLinks = [
-    { label: 'Home', path: '/', icon: Home },
-    { label: 'Explore', path: '/explore', icon: Compass },
-    { label: 'AI Matches', path: '/recommendations', icon: Sparkles, badge: 'Smart' },
-    { label: 'My Meetups', path: '/my-activities', icon: Users },
-    { label: 'Messages', path: '/messages', icon: MessageSquare },
-    { label: 'Safety', path: '/safety', icon: ShieldCheck },
+    { label: 'Home', short: 'Home', path: '/', icon: Home },
+    { label: 'Explore', short: 'Explore', path: '/explore', icon: Compass },
+    { label: 'AI Matches', short: 'Matches', path: '/recommendations', icon: Sparkles, badge: 'Smart' },
+    { label: 'My Meetups', short: 'Meetups', path: '/my-activities', icon: Users },
+    { label: 'Messages', short: 'Chats', path: '/messages', icon: MessageSquare },
+    { label: 'Safety', short: 'Safety', path: '/safety', icon: ShieldCheck },
   ];
 
   const getNotifIcon = (type: string) => {
@@ -117,10 +117,11 @@ export const Navbar: React.FC = () => {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-50 w-full border-b border-line bg-surface/90 backdrop-blur-md transition-all">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo with Compass Detail and Gradient Arc */}
-        <MeloLogo size="md" />
+        <MeloLogo size="md" showTagline={false} />
 
         {/* Central Navigation Pills */}
         <nav className="hidden lg:flex items-center gap-1 bg-surface-3 p-1 rounded-2xl border border-line">
@@ -131,16 +132,17 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
+                title={link.label}
+                className={`relative flex items-center gap-2 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
                   isActive
                     ? 'bg-surface text-[#0095F6] shadow-sm font-bold border border-[#0095F6]/20'
                     : 'text-ink-3 hover:text-ink hover:bg-surface/60'
                 }`}
               >
                 <Icon className={`h-4 w-4 ${isActive ? 'text-[#0095F6]' : 'text-ink-3'}`} />
-                {link.label}
+                <span className="hidden xl:inline">{link.label}</span>
                 {link.badge && (
-                  <span className="ml-0.5 rounded-full bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] px-1.5 py-0.2 text-[8px] font-black text-white uppercase tracking-wider">
+                  <span className="ml-0.5 hidden 2xl:inline rounded-full bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] px-1.5 py-0.2 text-[10px] font-black text-white uppercase tracking-wider">
                     {link.badge}
                   </span>
                 )}
@@ -150,13 +152,14 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Right Action Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <Link
             to="/activities/create"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0095F6] px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-[#1877F2] active:scale-95 transition-all duration-200"
+            title="Host Outing"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0095F6] px-2.5 sm:px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-[#1877F2] active:scale-95 transition-all duration-200"
           >
             <PlusCircle className="h-4 w-4" />
-            <span>Host Outing</span>
+            <span className="hidden sm:inline whitespace-nowrap">Host Outing</span>
           </Link>
 
           <button
@@ -169,7 +172,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           {isAuthenticated ? (
-            <div className="flex items-center gap-2 pl-2 border-l border-line">
+            <div className="flex items-center gap-1 sm:gap-2 pl-1.5 sm:pl-2 border-l border-line">
               {/* Notification Bell with Badge */}
               <div className="relative" ref={notifRef}>
                 <button
@@ -179,7 +182,7 @@ export const Navbar: React.FC = () => {
                 >
                   <Bell className="h-4 w-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-black text-white shadow-sm animate-pulse">
+                    <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-xs font-black text-white shadow-sm animate-pulse">
                       {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                   )}
@@ -192,7 +195,7 @@ export const Navbar: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-ink">Notifications</span>
                         {unreadCount > 0 && (
-                          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-700">
                             {unreadCount} unread
                           </span>
                         )}
@@ -201,7 +204,7 @@ export const Navbar: React.FC = () => {
                         <button
                           onClick={() => markAllReadMutation.mutate()}
                           disabled={markAllReadMutation.isPending}
-                          className="text-[11px] font-semibold text-[#0095F6] hover:text-ink"
+                          className="text-xs font-semibold text-[#0095F6] hover:text-ink"
                         >
                           Mark all as read
                         </button>
@@ -237,10 +240,10 @@ export const Navbar: React.FC = () => {
                               ) : (
                                 <p className="text-xs font-bold text-ink truncate">{n.title}</p>
                               )}
-                              <p className="text-[11px] text-ink-3 mt-0.5 line-clamp-2 leading-relaxed">
+                              <p className="text-xs text-ink-3 mt-0.5 line-clamp-2 leading-relaxed">
                                 {n.content}
                               </p>
-                              <span className="text-[9px] text-ink-4 mt-1 block">
+                              <span className="text-xs text-ink-4 mt-1 block">
                                 {new Date(n.created_at).toLocaleTimeString(undefined, {
                                   hour: '2-digit',
                                   minute: '2-digit',
@@ -267,12 +270,12 @@ export const Navbar: React.FC = () => {
               {/* Profile Capsule */}
               <Link
                 to="/profile"
-                className="flex items-center gap-2.5 rounded-xl border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-2 hover:border-[#0095F6]/30 hover:shadow-sm transition-all"
+                className="flex items-center gap-2.5 rounded-xl border border-line bg-surface p-1.5 2xl:px-3 text-xs font-semibold text-ink-2 hover:border-[#0095F6]/30 hover:shadow-sm transition-all"
               >
-                <div className="h-6 w-6 rounded-lg bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] text-white flex items-center justify-center font-bold text-[11px] shadow-sm">
+                <div className="h-6 w-6 rounded-lg bg-[linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)] text-white flex items-center justify-center font-bold text-xs shadow-sm">
                   {user?.display_name ? user.display_name.charAt(0).toUpperCase() : <UserIcon className="h-3.5 w-3.5" />}
                 </div>
-                <span className="max-w-[110px] truncate font-medium text-ink-2">
+                <span className="hidden 2xl:inline max-w-[110px] truncate font-medium text-ink-2">
                   {user?.display_name || 'My Profile'}
                 </span>
               </Link>
@@ -303,5 +306,26 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
     </header>
+
+    {/* Mobile bottom tabs */}
+    <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-line bg-surface/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden">
+      {navLinks.map((link) => {
+        const Icon = link.icon;
+        const isActive = location.pathname === link.path;
+        return (
+          <Link
+            key={link.path}
+            to={link.path}
+            className={`flex flex-col items-center gap-0.5 py-2 text-xs font-semibold ${
+              isActive ? 'text-[#0095F6]' : 'text-ink-3'
+            }`}
+          >
+            <Icon className="h-5 w-5" />
+            {link.short}
+          </Link>
+        );
+      })}
+    </nav>
+    </>
   );
 };

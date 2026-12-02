@@ -427,7 +427,7 @@ export const HomePage: React.FC = () => {
                         className="h-8 w-8 rounded-full object-cover border border-line"
                       />
                       <div>
-                        <p className="text-[11px] text-ink-3">Hosted by</p>
+                        <p className="text-xs text-ink-3">Hosted by</p>
                         <p className="text-xs font-bold text-ink">{act.hostName}</p>
                       </div>
                     </div>
